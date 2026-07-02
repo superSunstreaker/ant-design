@@ -53,6 +53,23 @@ export type AutoCompleteSemanticAllType = GenerateSemantic<
   AutoCompleteProps
 >;
 
+/**
+ * @summary AutoComplete 自动完成 - 输入框自动完成功能
+ * @attr {DataSourceItemType[]} dataSource - 自动完成的数据源（已废弃，请使用 options）
+ * @attr {InputStatus} status - 设置校验状态，可选 error / warning
+ * @attr {string} popupClassName - 下拉菜单的 className 属性（已废弃，请使用 classNames.popup.root）
+ * @attr {string} dropdownClassName - 下拉菜单的 className 属性（已废弃，请使用 classNames.popup.root）
+ * @attr {boolean | number} dropdownMatchSelectWidth - 下拉菜单和输入框是否同宽（已废弃，请使用 popupMatchSelectWidth），默认 true
+ * @attr {boolean | number} popupMatchSelectWidth - 下拉菜单和选择器同宽，默认 true
+ * @attr {AutoCompleteSemanticAllType['classNamesAndFn']} classNames - 自定义组件内部各语义化结构的类名
+ * @attr {AutoCompleteSemanticAllType['stylesAndFn']} styles - 自定义组件内部各语义化结构的内联样式
+ * @attr {(menu: React.ReactElement) => React.ReactElement} dropdownRender - 自定义下拉框内容（已废弃，请使用 popupRender）
+ * @attr {(menu: React.ReactElement) => React.ReactElement} popupRender - 自定义下拉框内容
+ * @attr {React.CSSProperties} dropdownStyle - 下拉菜单的 style 属性（已废弃，请使用 styles.popup.root）
+ * @attr {(visible: boolean) => void} onDropdownVisibleChange - 展开下拉菜单的回调（已废弃，请使用 onOpenChange）
+ * @attr {boolean | Pick<SearchConfig<OptionType>, 'filterOption' | 'onSearch' | 'searchIcon'>} showSearch - 搜索配置，默认 true
+ * @event {(visible: boolean) => void} onOpenChange - 展开下拉菜单的回调
+ */
 export interface AutoCompleteProps<
   ValueType = any,
   OptionType extends BaseOptionType | DefaultOptionType = DefaultOptionType,

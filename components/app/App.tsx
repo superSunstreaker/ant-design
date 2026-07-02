@@ -12,6 +12,17 @@ import type { AppConfig, useAppProps } from './context';
 import AppContext, { AppConfigContext } from './context';
 import useStyle from './style';
 
+/**
+ * @summary App 包裹组件 - 提供重置样式和提供消费上下文的默认环境
+ * @attr {React.CSSProperties} style - 自定义样式
+ * @attr {string} className - 自定义类名
+ * @attr {string} rootClassName - 自定义根元素的类名
+ * @attr {string} prefixCls - 设置样式的伪类前缀
+ * @attr {ReactNode} children - 子元素
+ * @attr {CustomComponent<P> | false} component - 设置渲染元素，为 false 则不创建 DOM 节点，默认 div
+ * @attr {MessageConfig} message - App 内 Message 的全局配置
+ * @attr {NotificationConfig} notification - App 内 Notification 的全局配置
+ */
 export interface AppProps<P = AnyObject> extends AppConfig {
   style?: React.CSSProperties;
   className?: string;

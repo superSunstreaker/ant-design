@@ -68,6 +68,37 @@ export type DropdownSemanticType = {
 
 export type DropdownSemanticAllType = GenerateSemantic<DropdownSemanticType, DropdownProps>;
 
+/**
+ * @summary Dropdown 下拉菜单 - 向下弹出的列表，用于收纳一组命令操作
+ * @attr {DropdownSemanticAllType['classNamesAndFn']} classNames - 自定义 Dropdown 组件内部各语义化结构的 class
+ * @attr {DropdownSemanticAllType['stylesAndFn']} styles - 自定义 Dropdown 组件内部各语义化结构的行内 style
+ * @attr {MenuProps} menu - 菜单配置项
+ * @attr {boolean} autoFocus - 是否自动聚焦
+ * @attr {boolean | DropdownArrowOptions} arrow - 下拉框箭头是否显示，默认 false
+ * @attr {('click' | 'hover' | 'contextMenu')[]} trigger - 触发下拉的行为，默认 ['hover']
+ * @attr {(originNode: React.ReactNode) => React.ReactNode} dropdownRender - 已废弃，请使用 popupRender 替代
+ * @attr {(originNode: React.ReactNode) => React.ReactNode} popupRender - 自定义弹出框内容
+ * @attr {boolean} open - 菜单是否显示
+ * @attr {boolean} disabled - 菜单是否禁用
+ * @attr {boolean} destroyPopupOnHide - 已废弃，请使用 destroyOnHidden 替代
+ * @attr {boolean} destroyOnHidden - 关闭后是否销毁 Dropdown，默认 false
+ * @attr {AlignType} align - 对齐方式
+ * @attr {(triggerNode: HTMLElement) => HTMLElement} getPopupContainer - 菜单渲染父节点，默认 () => document.body
+ * @attr {string} prefixCls - 设置样式的伪类前缀
+ * @attr {string} className - 容器类名
+ * @attr {string} rootClassName - 根节点类名
+ * @attr {string} transitionName - 过渡动画名称
+ * @attr {Placement} placement - 菜单弹出位置，默认 bottomLeft
+ * @attr {string} overlayClassName - 已废弃，请使用 classNames.root 替换
+ * @attr {React.CSSProperties} overlayStyle - 已废弃，请使用 styles.root 替换
+ * @attr {boolean} forceRender - 是否预渲染
+ * @attr {number} mouseEnterDelay - 鼠标移入延迟，默认 0.15
+ * @attr {number} mouseLeaveDelay - 鼠标移出延迟，默认 0.1
+ * @attr {string} openClassName - 打开时添加的类名
+ * @attr {React.ReactNode} children - 触发元素
+ * @attr {boolean | AdjustOverflow} autoAdjustOverflow - 下拉框被遮挡时自动调整位置，默认 true
+ * @event {(open: boolean, info: { source: 'trigger' | 'menu' }) => void} onOpenChange - 菜单显示状态改变时调用
+ */
 export interface DropdownProps {
   classNames?: DropdownSemanticAllType['classNamesAndFn'];
   styles?: DropdownSemanticAllType['stylesAndFn'];

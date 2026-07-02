@@ -66,6 +66,26 @@ export type SegmentedLabeledOption<ValueType = RcSegmentedValue> =
 
 export type SegmentedOptions<T = SegmentedRawOption> = (T | SegmentedLabeledOption<T>)[];
 
+/**
+ * @summary Segmented 分段控制器 - 用于展示多个选项并允许用户选择其中单个选项
+ * @attr {SegmentedOptions} options - 数据化配置选项内容，默认 []
+ * @attr {ValueType} value - 当前选中的值
+ * @attr {ValueType} defaultValue - 默认选中的值，默认为 options 首项的值
+ * @attr {boolean} block - 将宽度调整为父元素宽度的选项，默认 false
+ * @attr {boolean} disabled - 是否禁用，默认 false
+ * @attr {SizeType} size - 控件尺寸，可选值为 large / middle / small，默认 middle
+ * @attr {'horizontal' | 'vertical'} orientation - 排列方向，默认 horizontal
+ * @attr {boolean} vertical - 是否垂直排列，与 orientation 同时存在时以 orientation 优先，默认 false
+ * @attr {'default' | 'round'} shape - 形状，可选值为 default / round，默认 default
+ * @attr {string} name - 所有 input[type="radio"] 的 name 属性
+ * @attr {string} prefixCls - 样式类名前缀
+ * @attr {string} className - 自定义类名
+ * @attr {string} rootClassName - 根节点自定义类名
+ * @attr {React.CSSProperties} style - 自定义样式
+ * @attr {object} classNames - 语义化 className 配置，支持对象或函数
+ * @attr {object} styles - 语义化 style 配置，支持对象或函数
+ * @event {(value: ValueType) => void} onChange - 选项变化时的回调函数
+ */
 export interface SegmentedProps<ValueType = RcSegmentedValue>
   extends Omit<
     RCSegmentedProps<ValueType>,

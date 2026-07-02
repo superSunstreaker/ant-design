@@ -36,6 +36,25 @@ export type DividerSemanticType = {
 
 export type CardSemanticAllType = GenerateSemantic<DividerSemanticType, DividerProps>;
 
+/**
+ * @summary Divider 分割线 - 区隔内容的分割线，用于对不同章节的文本段落进行分割
+ * @attr {string} prefixCls - 设置样式的伪类前缀
+ * @attr {Orientation} type - 已废弃，请使用 orientation 替代
+ * @attr {Orientation} orientation - 水平或垂直类型，可选值为 horizontal / vertical，默认 horizontal
+ * @attr {boolean} vertical - 是否垂直，默认 false
+ * @attr {TitlePlacement} titlePlacement - 分割线标题的位置，可选值为 left / right / center / start / end，默认 center
+ * @attr {string | number} orientationMargin - 已废弃，请使用 styles.content.margin 替代
+ * @attr {string} className - 容器类名
+ * @attr {string} rootClassName - 根节点类名
+ * @attr {React.ReactNode} children - 嵌套的标题
+ * @attr {boolean} dashed - 是否虚线，默认 false
+ * @attr {'dashed' | 'dotted' | 'solid'} variant - 分割线是虚线、点线还是实线，默认 solid
+ * @attr {React.CSSProperties} style - 容器样式
+ * @attr {SizeType} size - 间距大小，仅对水平布局有效，可选值为 small / medium / large
+ * @attr {boolean} plain - 文字是否显示为普通正文样式，默认 false
+ * @attr {CardSemanticAllType['classNamesAndFn']} classNames - 自定义各语义化结构的 class
+ * @attr {CardSemanticAllType['stylesAndFn']} styles - 自定义各语义化结构的行内 style
+ */
 export interface DividerProps {
   prefixCls?: string;
   /**  @deprecated please use `orientation`*/

@@ -43,6 +43,33 @@ export type ButtonSemanticType = {
 
 export type ButtonSemanticAllType = GenerateSemantic<ButtonSemanticType, BaseButtonProps>;
 
+/**
+ * @summary Button 按钮 - 用于触发一个操作，如提交表单
+ * @attr {ButtonType} type - 按钮类型，可选值为 default / primary / dashed / link / text，默认 default
+ * @attr {ButtonColorType} color - 按钮颜色，可选值为 default / primary / danger 及预设色值
+ * @attr {ButtonVariantType} variant - 按钮样式变体，可选值为 outlined / dashed / solid / filled / text / link
+ * @attr {React.ReactNode} icon - 按钮图标
+ * @attr {'start' | 'end'} iconPosition - 图标展示位置，已废弃，请使用 iconPlacement
+ * @attr {'start' | 'end'} iconPlacement - 图标展示位置，可选值为 start / end，默认 start
+ * @attr {ButtonShape} shape - 按钮形状，可选值为 default / circle / round / square，默认 default
+ * @attr {SizeType} size - 按钮尺寸，可选值为 small / middle / large
+ * @attr {boolean} disabled - 是否禁用按钮，默认 false
+ * @attr {boolean | { delay?: number; icon?: React.ReactNode }} loading - 是否显示为加载状态，支持设置延迟与自定义图标，默认 false
+ * @attr {string} prefixCls - 样式类名前缀
+ * @attr {string} className - 自定义类名
+ * @attr {string} rootClassName - 根节点自定义类名
+ * @attr {boolean} ghost - 是否为幽灵按钮，默认 false
+ * @attr {boolean} danger - 是否为危险按钮，默认 false
+ * @attr {boolean} block - 是否为块级元素，默认 false
+ * @attr {React.ReactNode} children - 按钮内容
+ * @attr {object} classNames - 语义化 className 配置
+ * @attr {object} styles - 语义化 style 配置
+ * @attr {string} href - 跳转链接，设置后渲染为 a 标签
+ * @attr {ButtonHTMLType} htmlType - 原生 button 标签的 type 属性，可选值为 submit / button / reset，默认 button
+ * @attr {boolean} autoInsertSpace - 是否在两个中文字符之间自动插入空格，默认 true
+ * @attr {boolean} _skipSemantic - 是否跳过语义化配置，仅内部使用
+ * @event {React.MouseEvent} onClick - 点击按钮时触发，加载或禁用状态下不触发
+ */
 export interface BaseButtonProps {
   type?: ButtonType;
   color?: ButtonColorType;

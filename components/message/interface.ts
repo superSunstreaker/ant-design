@@ -43,6 +43,21 @@ export interface ConfigOptions {
   styles?: MessageSemanticAllType['stylesAndFn'];
 }
 
+/**
+ * @summary Message 全局提示 - 全局展示操作反馈信息
+ * @attr {React.ReactNode} content - 提示内容
+ * @attr {number} duration - 自动关闭的延时，单位秒。设为 0 时不自动关闭，默认 3
+ * @attr {NoticeType} type - 消息通知的类型，可选值为 info / success / error / warning / loading
+ * @attr {React.ReactNode} icon - 自定义图标
+ * @attr {string | number} key - 当前提示的唯一标志
+ * @attr {React.CSSProperties} style - 自定义内联样式
+ * @attr {string} className - 自定义 CSS class
+ * @attr {MessageSemanticAllType['classNamesAndFn']} classNames - 用于自定义组件内部各语义化结构的 class，支持对象或函数
+ * @attr {MessageSemanticAllType['stylesAndFn']} styles - 用于自定义组件内部各语义化结构的行内 style，支持对象或函数
+ * @attr {boolean} pauseOnHover - 悬停时是否暂停计时器，默认 true
+ * @event {React.MouseEvent<HTMLDivElement>} onClick - 点击 message 时触发的回调函数
+ * @event {function} onClose - 关闭时触发的回调函数
+ */
 export interface ArgsProps {
   /**
    * @descCN 消息通知的内容，接收组件或者字符串

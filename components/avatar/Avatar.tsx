@@ -15,6 +15,25 @@ import type { AvatarContextType, AvatarSize } from './AvatarContext';
 import AvatarContext from './AvatarContext';
 import useStyle from './style';
 
+/**
+ * @summary Avatar 头像 - 用来代表用户或事物，支持图片、图标或字符展示
+ * @attr {'circle' | 'square'} shape - 指定头像的形状，默认 circle
+ * @attr {AvatarSize} size - 设置头像的大小，可选 large / medium / small 或自定义数字，默认 medium
+ * @attr {number} gap - 字符类型距离左右两侧边界单位像素，默认 4
+ * @attr {React.ReactNode} src - 图片类头像的资源地址或者图片元素
+ * @attr {string} srcSet - 设置图片类头像响应式资源地址
+ * @attr {boolean | 'true' | 'false'} draggable - 图片是否允许拖动
+ * @attr {React.ReactNode} icon - 设置头像的自定义图标
+ * @attr {React.CSSProperties} style - 自定义样式
+ * @attr {string} prefixCls - 设置样式的伪类前缀
+ * @attr {string} className - 自定义类名
+ * @attr {string} rootClassName - 自定义根元素的类名
+ * @attr {React.ReactNode} children - 子元素
+ * @attr {string} alt - 图像无法显示时的替代文本
+ * @attr {'' | 'anonymous' | 'use-credentials'} crossOrigin - CORS 属性设置
+ * @event {(e?: React.MouseEvent<HTMLElement>) => void} onClick - 点击头像时触发
+ * @event {() => boolean} onError - 图片加载失败的事件，返回 false 会关闭组件默认的 fallback 行为
+ */
 export interface AvatarProps {
   /** Shape of avatar, options: `circle`, `square` */
   shape?: 'circle' | 'square';

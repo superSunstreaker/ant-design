@@ -139,6 +139,42 @@ interface ChangeEventInfo<RecordType = AnyObject> {
   resetPagination: (current?: number, pageSize?: number) => void;
 }
 
+/**
+ * @summary Table 表格 - 展示行列数据，支持排序、搜索、分页、自定义操作等复杂行为
+ * @attr {object[]} dataSource - 数据数组
+ * @attr {ColumnsType} columns - 表格列的配置描述
+ * @attr {Partial<ColumnType>} column - 统一列配置，仅在单列未声明同名属性时生效
+ * @attr {boolean} bordered - 是否展示外边框和列边框，默认 false
+ * @attr {SizeType} size - 表格大小，可选值为 large / middle / small，默认 large
+ * @attr {boolean | SpinProps} loading - 页面是否加载中，默认 false
+ * @attr {false | TablePaginationConfig} pagination - 分页器配置，设为 false 时不展示和进行分页
+ * @attr {string | function(record): string} rowKey - 表格行 key 的取值
+ * @attr {function(record, index): string} rowClassName - 表格行的类名
+ * @attr {boolean} rowHoverable - 表格行是否开启 hover 交互，默认 true
+ * @attr {TableRowSelection} rowSelection - 表格行是否可选择配置
+ * @attr {TableComponents} components - 覆盖默认的 table 元素
+ * @attr {Expandable} expandable - 配置展开属性
+ * @attr {function(currentPageData)} footer - 表格尾部
+ * @attr {function(currentPageData)} title - 表格标题
+ * @attr {function(currentData) => ReactNode} summary - 总结栏
+ * @attr {object} scroll - 表格是否可滚动，也可指定滚动区域的宽、高
+ * @attr {boolean} showHeader - 是否显示表头，默认 true
+ * @attr {boolean | SorterTooltipProps} showSorterTooltip - 表头是否显示下一次排序的 tooltip 提示
+ * @attr {SortOrder[]} sortDirections - 支持的排序方式，默认 ['ascend', 'descend']
+ * @attr {boolean | object} sticky - 设置粘性头部和滚动条
+ * @attr {TableLocale} locale - 默认文案设置
+ * @attr {boolean} virtual - 支持虚拟列表
+ * @attr {TableLayout} tableLayout - 表格元素的 table-layout 属性
+ * @attr {GetPopupContainer} getPopupContainer - 设置表格内各类浮层的渲染节点
+ * @attr {string} dropdownPrefixCls - 下拉菜单的类名前缀
+ * @attr {string} rootClassName - 根节点自定义类名
+ * @attr {object} classNames - 语义化 className 配置，支持对象或函数
+ * @attr {object} styles - 语义化 style 配置，支持对象或函数
+ * @event {function(pagination, filters, sorter, extra)} onChange - 分页、排序、筛选变化时触发
+ * @event {function(columns, index)} onHeaderRow - 设置头部行属性
+ * @event {function(record, index)} onRow - 设置行属性
+ * @event {function(event)} onScroll - 表单内容滚动时触发
+ */
 export interface TableProps<RecordType = AnyObject>
   extends Omit<
     RcTableProps<RecordType>,

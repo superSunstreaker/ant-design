@@ -59,6 +59,37 @@ export type MentionSemanticType = {
 
 export type MentionSemanticAllType = GenerateSemantic<MentionSemanticType, MentionProps>;
 
+/**
+ * @summary Mentions 提及 - 用于在输入中提及某人或某事，常用于发布、聊天或评论功能
+ * @attr {string} rootClassName - 设置根节点的 className
+ * @attr {boolean} loading - 是否加载中
+ * @attr {InputStatus} status - 设置校验状态，可选值为 error / warning / success / validating
+ * @attr {MentionsOptionProps[]} options - 选项配置，默认 []
+ * @attr {string} popupClassName - 弹出层类名
+ * @attr {Variant} variant - 形态变体，可选值为 outlined / borderless / filled / underlined，默认 outlined
+ * @attr {MentionSemanticAllType['classNamesAndFn']} classNames - 用于自定义组件内部各语义化结构的 class，支持对象或函数
+ * @attr {MentionSemanticAllType['stylesAndFn']} styles - 用于自定义组件内部各语义化结构的行内 style，支持对象或函数
+ * @attr {SizeType} size - 控件大小，可选值为 large / medium / small
+ * @attr {boolean | { clearIcon?: ReactNode, disabled?: boolean }} allowClear - 可以点击清除图标删除内容，默认 false
+ * @attr {boolean | object} autoSize - 自适应内容高度，可设置为 true / false 或对象，默认 false
+ * @attr {string} defaultValue - 默认值
+ * @attr {false | ((input: string, option: OptionProps) => boolean)} filterOption - 自定义过滤逻辑
+ * @attr {() => HTMLElement} getPopupContainer - 指定建议框挂载的 HTML 节点
+ * @attr {ReactNode} notFoundContent - 当下拉列表为空时显示的内容，默认 Not Found
+ * @attr {MentionPlacement} placement - 弹出层展示位置，可选值为 top / bottom，默认 bottom
+ * @attr {string | string[]} prefix - 设置触发关键字，默认 @
+ * @attr {string} split - 设置选中项前后分隔符，默认空格
+ * @attr {(text: string, props: MentionsProps) => void} validateSearch - 自定义触发验证逻辑
+ * @attr {string} value - 设置值
+ * @event {function} onBlur - 失去焦点时触发
+ * @event {function} onChange - 值改变时触发
+ * @event {function} onClear - 按下清除按钮的回调
+ * @event {function} onFocus - 获得焦点时触发
+ * @event {function} onResize - resize 回调
+ * @event {function} onSearch - 搜索时触发
+ * @event {function} onSelect - 选择选项时触发
+ * @event {function} onPopupScroll - 滚动时触发
+ */
 export interface MentionProps extends Omit<RcMentionsProps, 'suffix' | 'classNames' | 'styles'> {
   rootClassName?: string;
   loading?: boolean;

@@ -141,6 +141,41 @@ export interface TransferSearchOption {
   defaultValue?: string;
 }
 
+/**
+ * @summary Transfer 穿梭框 - 双栏穿梭选择框
+ * @attr {string} prefixCls - 样式类名前缀
+ * @attr {string} className - 自定义类名
+ * @attr {string} rootClassName - 根节点自定义类名
+ * @attr {React.CSSProperties} style - 自定义样式
+ * @attr {((style: ListStyle) => CSSProperties) | CSSProperties} listStyle - 两个穿梭框的自定义样式，已废弃，请使用 styles.section 代替
+ * @attr {CSSProperties} operationStyle - 操作栏的自定义样式，已废弃，请使用 styles.actions 代替
+ * @attr {object} classNames - 用于自定义组件内部各语义化结构的 class，支持对象或函数
+ * @attr {object} styles - 用于自定义组件内部各语义化结构的行内 style，支持对象或函数
+ * @attr {boolean} disabled - 是否禁用，默认 false
+ * @attr {RecordType[]} dataSource - 数据源，其中的数据将会被渲染到左边一栏中，targetKeys 中指定的除外
+ * @attr {TransferKey[]} targetKeys - 显示在右侧框数据的 key 集合
+ * @attr {TransferKey[]} selectedKeys - 设置哪些项应该被选中
+ * @attr {(item: RecordType) => RenderResult} render - 每行数据渲染函数
+ * @attr {React.ReactNode[]} titles - 标题集合，顺序从左至右
+ * @attr {string[]} operations - 操作文案集合，已废弃，请使用 actions 代替
+ * @attr {React.ReactNode[]} actions - 操作文案集合，顺序从上至下，默认 [>, <]
+ * @attr {boolean | TransferSearchOption} showSearch - 是否显示搜索框，或可对两侧搜索框进行配置，默认 false
+ * @attr {(inputValue: string, item: RecordType, direction: TransferDirection) => boolean} filterOption - 根据搜索内容进行筛选
+ * @attr {Partial<TransferLocale>} locale - 各种语言配置
+ * @attr {(props: TransferListProps<RecordType>, info?: { direction: TransferDirection }) => React.ReactNode} footer - 底部渲染函数
+ * @attr {(record: RecordType) => TransferKey} rowKey - 指定数据列的主键
+ * @attr {boolean} showSelectAll - 是否展示全选勾选框，默认 true
+ * @attr {SelectAllLabel[]} selectAllLabels - 自定义顶部多选框标题的集合
+ * @attr {boolean} oneWay - 展示为单向样式，默认 false
+ * @attr {PaginationType} pagination - 使用分页样式，自定义渲染列表下无效，默认 false
+ * @attr {InputStatus} status - 设置校验状态，可选值为 error / warning
+ * @attr {React.ReactNode} selectionsIcon - 自定义下拉菜单图标
+ * @attr {(props: TransferCustomListBodyProps<RecordType>) => React.ReactNode} children - 自定义渲染列表
+ * @event {(targetKeys: TransferKey[], direction: TransferDirection, moveKeys: TransferKey[]) => void} onChange - 选项在两栏之间转移时的回调函数
+ * @event {(sourceSelectedKeys: TransferKey[], targetSelectedKeys: TransferKey[]) => void} onSelectChange - 选中项发生改变时的回调函数
+ * @event {(direction: TransferDirection, value: string) => void} onSearch - 搜索框内容改变时的回调函数
+ * @event {(direction: TransferDirection, e: React.SyntheticEvent<HTMLUListElement>) => void} onScroll - 选项列表滚动时的回调函数
+ */
 export interface TransferProps<RecordType = any> extends Omit<
   React.HTMLAttributes<HTMLDivElement>,
   'onChange' | 'onScroll' | 'children'

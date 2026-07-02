@@ -30,6 +30,14 @@ export type PopoverSemanticType = {
 
 export type PopoverSemanticAllType = GenerateSemantic<PopoverSemanticType, PopoverProps>;
 
+/**
+ * @summary Popover 气泡卡片 - 点击/鼠标移入元素，弹出气泡式的卡片浮层
+ * @attr {React.ReactNode | RenderFunction} title - 卡片标题
+ * @attr {React.ReactNode | RenderFunction} content - 卡片内容
+ * @attr {PopoverSemanticAllType['classNamesAndFn']} classNames - 用于自定义组件内部各语义化结构的 class，支持对象或函数
+ * @attr {PopoverSemanticAllType['stylesAndFn']} styles - 用于自定义组件内部各语义化结构的行内 style，支持对象或函数
+ * @event {(open: boolean) => void} onOpenChange - 显示隐藏的回调
+ */
 export interface PopoverProps extends AbstractTooltipProps {
   title?: React.ReactNode | RenderFunction;
   content?: React.ReactNode | RenderFunction;

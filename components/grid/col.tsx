@@ -24,6 +24,25 @@ export interface ColSize {
   pull?: ColSpanType;
 }
 
+/**
+ * @summary Col 栅格列 - 24 栅格系统中的列容器，用于放置内容
+ * @attr {FlexType} flex - flex 布局属性，可为数字或字符串
+ * @attr {ColSpanType} span - 栅格占位格数，为 0 时相当于 display: none
+ * @attr {ColSpanType} order - 栅格顺序，默认 0
+ * @attr {ColSpanType} offset - 栅格左侧的间隔格数，间隔内不可以有栅格，默认 0
+ * @attr {ColSpanType} push - 栅格向右移动格数，默认 0
+ * @attr {ColSpanType} pull - 栅格向左移动格数，默认 0
+ * @attr {ColSpanType | ColSize} xs - 窗口宽度 < 576px 响应式栅格，可为栅格数或包含其他属性的对象
+ * @attr {ColSpanType | ColSize} sm - 窗口宽度 >= 576px 响应式栅格，可为栅格数或包含其他属性的对象
+ * @attr {ColSpanType | ColSize} md - 窗口宽度 >= 768px 响应式栅格，可为栅格数或包含其他属性的对象
+ * @attr {ColSpanType | ColSize} lg - 窗口宽度 >= 992px 响应式栅格，可为栅格数或包含其他属性的对象
+ * @attr {ColSpanType | ColSize} xl - 窗口宽度 >= 1200px 响应式栅格，可为栅格数或包含其他属性的对象
+ * @attr {ColSpanType | ColSize} xxl - 窗口宽度 >= 1600px 响应式栅格，可为栅格数或包含其他属性的对象
+ * @attr {ColSpanType | ColSize} xxxl - 窗口宽度 >= 1920px 响应式栅格，可为栅格数或包含其他属性的对象
+ * @attr {string} prefixCls - 设置样式的 className 前缀
+ * @attr {React.HTMLAttributes<HTMLDivElement>} className - 自定义容器类名
+ * @attr {React.CSSProperties} style - 自定义容器样式
+ */
 export interface ColProps
   extends React.HTMLAttributes<HTMLDivElement>,
     Partial<Record<Breakpoint, ColSpanType | ColSize>> {

@@ -182,6 +182,46 @@ const PASSED_PROPS: Exclude<
   'button',
 ];
 
+/**
+ * @summary ConfigProvider 全局化配置 - 为组件提供统一的全局化配置
+ * @attr {() => HTMLElement | Window | ShadowRoot} getTargetContainer - 配置 Affix、Anchor 滚动监听容器，默认 () => window
+ * @attr {(triggerNode?: HTMLElement) => HTMLElement | ShadowRoot} getPopupContainer - 弹出框渲染父节点，默认 () => document.body
+ * @attr {string} prefixCls - 设置统一样式前缀，默认 ant
+ * @attr {string} iconPrefixCls - 设置图标统一样式前缀，默认 anticon
+ * @attr {React.ReactNode} children - 子元素
+ * @attr {RenderEmptyHandler} renderEmpty - 自定义组件空状态
+ * @attr {CSPConfig} csp - 设置 Content Security Policy 配置
+ * @attr {boolean} autoInsertSpaceInButton - 已废弃，Button 自动空格配置，请使用 button={{ autoInsertSpace: boolean }} 替代
+ * @attr {Variant} variant - 设置全局输入组件形态变体
+ * @attr {FormConfig} form - 表单全局配置
+ * @attr {InputConfig} input - 输入框全局配置
+ * @attr {InputPasswordConfig} inputPassword - 密码输入框全局配置
+ * @attr {InputSearchConfig} inputSearch - 搜索输入框全局配置
+ * @attr {OTPConfig} otp - OTP 输入框全局配置
+ * @attr {InputNumberConfig} inputNumber - 数字输入框全局配置
+ * @attr {TextAreaConfig} textArea - 文本域全局配置
+ * @attr {SelectConfig} select - 选择器全局配置
+ * @attr {PaginationConfig} pagination - 分页全局配置
+ * @attr {Locale} locale - 语言包配置，语言包可到 antd/locale 目录下寻找
+ * @attr {SizeType} componentSize - 设置 antd 组件大小，可选值为 small / medium / large
+ * @attr {boolean} componentDisabled - 设置 antd 组件禁用状态
+ * @attr {DirectionType} direction - 设置文本展示方向，可选值为 ltr / rtl，默认 ltr
+ * @attr {SpaceConfig} space - Space 组件全局配置
+ * @attr {SplitterConfig} splitter - Splitter 组件全局配置
+ * @attr {boolean} virtual - 设置 false 时关闭虚拟滚动，默认 true
+ * @attr {boolean} dropdownMatchSelectWidth - 已废弃，请使用 popupMatchSelectWidth 替代
+ * @attr {boolean} popupMatchSelectWidth - 下拉菜单和选择器同宽
+ * @attr {PopupOverflow} popupOverflow - Select 类组件弹层展示逻辑，默认 viewport
+ * @attr {ThemeConfig} theme - 设置主题
+ * @attr {WarningContextProps} warning - 设置警告等级
+ * @attr {AlertConfig} alert - Alert 组件全局配置
+ * @attr {ButtonConfig} button - Button 组件全局配置
+ * @attr {WaveConfig} wave - 波纹效果全局配置
+ * @attr {TourConfig} tour - Tour 组件全局配置
+ * @attr {TooltipConfig} tooltip - Tooltip 组件全局配置
+ * @attr {PopoverConfig} popover - Popover 组件全局配置
+ * @attr {PopconfirmConfig} popconfirm - Popconfirm 组件全局配置
+ */
 export interface ConfigProviderProps {
   getTargetContainer?: () => HTMLElement | Window | ShadowRoot;
   getPopupContainer?: (triggerNode?: HTMLElement) => HTMLElement | ShadowRoot;

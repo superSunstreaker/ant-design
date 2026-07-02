@@ -50,6 +50,32 @@ export type InputSemanticType = {
 
 export type InputSemanticAllType = GenerateSemantic<InputSemanticType, InputProps>;
 
+/**
+ * @summary Input 输入框 - 通过鼠标或键盘输入内容，是最基础的表单域的包装
+ * @attr {string} rootClassName - 设置根节点的 className
+ * @attr {SizeType} size - 控件大小，可选值为 large / medium / small，标准表单内限制为 medium
+ * @attr {boolean} disabled - 是否禁用状态，默认 false
+ * @attr {InputStatus} status - 设置校验状态，可选值为 error / warning
+ * @attr {React.ReactNode} addonBefore - 已废弃，请使用 Space.Compact 替换，设置前置标签
+ * @attr {React.ReactNode} addonAfter - 已废弃，请使用 Space.Compact 替换，设置后置标签
+ * @attr {boolean} bordered - 已废弃，请使用 variant="borderless" 代替，是否有边框，默认 true
+ * @attr {Variant} variant - 形态变体，可选值为 outlined / borderless / filled / underlined，默认 outlined
+ * @attr {InputSemanticAllType['classNamesAndFn']} classNames - 用于自定义组件内部各语义化结构的 class，支持对象或函数
+ * @attr {InputSemanticAllType['stylesAndFn']} styles - 用于自定义组件内部各语义化结构的行内 style，支持对象或函数
+ * @attr {string} type - 声明 input 类型，同原生 input 标签的 type 属性，默认 text
+ * @attr {string} value - 输入框内容
+ * @attr {string} defaultValue - 输入框默认内容
+ * @attr {number} maxLength - 最大长度
+ * @attr {string} id - 输入框的 id
+ * @attr {React.ReactNode} prefix - 带有前缀图标的 input
+ * @attr {React.ReactNode} suffix - 带有后缀图标的 input
+ * @attr {boolean | { clearIcon: ReactNode, disabled?: boolean }} allowClear - 可以点击清除图标删除内容
+ * @attr {boolean | object} showCount - 是否展示字数，默认 false
+ * @attr {CountConfig} count - 字符计数配置
+ * @event {function} onChange - 输入框内容变化时的回调
+ * @event {function} onPressEnter - 按下回车的回调
+ * @event {function} onClear - 按下清除按钮的回调
+ */
 export interface InputProps
   extends Omit<
     RcInputProps,

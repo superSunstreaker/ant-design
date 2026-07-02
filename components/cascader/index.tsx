@@ -137,6 +137,33 @@ const defaultSearchRender: SearchConfig['render'] = (inputValue, path, prefixCls
   return optionList;
 };
 
+/**
+ * @summary Cascader 级联选择 - 级联选择框，用于从一组相关联的数据集合进行选择
+ * @attr {boolean} multiple - 是否支持多选节点
+ * @attr {SizeType} size - 输入框大小，可选值为 large / medium / small，默认 medium
+ * @attr {boolean} showArrow - 已废弃，是否显示箭头图标，请使用 suffixIcon={null} 替代
+ * @attr {boolean} disabled - 是否禁用
+ * @attr {boolean} bordered - 已废弃，是否带边框，请使用 variant 替代
+ * @attr {SelectCommonPlacement} placement - 浮层预设位置，默认 bottomLeft
+ * @attr {React.ReactNode} suffixIcon - 自定义的选择框后缀图标
+ * @attr {boolean | SearchConfig} showSearch - 在选择框中显示搜索框，默认 false
+ * @attr {OptionType[]} options - 可选项数据源
+ * @attr {InputStatus} status - 设置校验状态，可选值为 error / warning
+ * @attr {string} rootClassName - 根节点类名
+ * @attr {string} popupClassName - 已废弃，请使用 classNames.popup.root 替代
+ * @attr {string} dropdownClassName - 已废弃，请使用 classNames.popup.root 替代
+ * @attr {React.CSSProperties} dropdownStyle - 已废弃，请使用 styles.popup.root 替代
+ * @attr {(menu: React.ReactElement) => React.ReactElement} dropdownRender - 已废弃，请使用 popupRender 替代
+ * @attr {(menu: React.ReactElement) => React.ReactElement} popupRender - 自定义下拉框内容
+ * @attr {React.CSSProperties} dropdownMenuColumnStyle - 已废弃，请使用 styles.popup.listItem 替代
+ * @attr {React.CSSProperties} popupMenuColumnStyle - 已废弃，请使用 styles.popup.listItem 替代
+ * @attr {(visible: boolean) => void} onDropdownVisibleChange - 已废弃，请使用 onOpenChange 替代
+ * @attr {(visible: boolean) => void} onPopupVisibleChange - 已废弃，请使用 onOpenChange 替代
+ * @attr {(visible: boolean) => void} onOpenChange - 显示/隐藏浮层的回调
+ * @attr {Variant} variant - 形态变体，可选值为 outlined / borderless / filled / underlined，默认 outlined
+ * @attr {CascaderSemanticAllType['classNamesAndFn']} classNames - 自定义各语义化结构的 class
+ * @attr {CascaderSemanticAllType['stylesAndFn']} styles - 自定义各语义化结构的行内 style
+ */
 export interface CascaderProps<
   OptionType extends DefaultOptionType = DefaultOptionType,
   ValueField extends keyof OptionType = keyof OptionType,

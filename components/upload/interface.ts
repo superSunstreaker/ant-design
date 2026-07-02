@@ -105,6 +105,51 @@ export type UploadSemanticType = {
 
 export type UploadSemanticAllType<T = any> = GenerateSemantic<UploadSemanticType, UploadProps<T>>;
 
+/**
+ * @summary Upload 上传 - 文件选择上传和拖拽上传控件
+ * @attr {UploadType} type - 上传类型，可选值为 drag / select
+ * @attr {string} name - 发到后台的文件参数名，默认 file
+ * @attr {Array<UploadFile<T>>} defaultFileList - 默认已经上传的文件列表
+ * @attr {Array<UploadFile<T>>} fileList - 已经上传的文件列表（受控）
+ * @attr {string | ((file: RcFile) => string) | ((file: RcFile) => PromiseLike<string>)} action - 上传的地址
+ * @attr {boolean} directory - 支持上传文件夹，默认 false
+ * @attr {Record<string, unknown> | ((file: UploadFile<T>) => Record<string, unknown> | Promise<Record<string, unknown>>)} data - 上传所需额外参数或返回上传额外参数的方法
+ * @attr {'POST' | 'PUT' | 'PATCH' | 'post' | 'put' | 'patch'} method - 上传请求的 http method，默认 post
+ * @attr {HttpRequestHeader} headers - 设置上传的请求头部
+ * @attr {boolean | ShowUploadListInterface<T>} showUploadList - 是否展示文件列表，可设为对象进行单独配置，默认 true
+ * @attr {boolean} multiple - 是否支持多选文件，默认 false
+ * @attr {string | AcceptConfig} accept - 接受上传的文件类型
+ * @attr {(file: RcFile, fileList: RcFile[]) => BeforeUploadValueType | Promise<BeforeUploadValueType>} beforeUpload - 上传文件之前的钩子，参数为上传的文件，若返回 false 则停止上传
+ * @attr {UploadListType} listType - 上传列表的内建样式，可选值为 text / picture / picture-card / picture-circle，默认 text
+ * @attr {string} className - 自定义类名
+ * @attr {object} classNames - 用于自定义组件内部各语义化结构的 class，支持对象或函数
+ * @attr {object} styles - 用于自定义组件内部各语义化结构的行内 style，支持对象或函数
+ * @attr {string} rootClassName - 根节点自定义类名
+ * @attr {boolean} supportServerRender - 是否支持服务端渲染
+ * @attr {React.CSSProperties} style - 自定义样式
+ * @attr {boolean} disabled - 是否禁用，默认 false
+ * @attr {string} prefixCls - 样式类名前缀
+ * @attr {(options: RcCustomRequestOptions<T>, info: { defaultRequest: (option: RcCustomRequestOptions<T>) => void }) => void} customRequest - 通过覆盖默认的上传行为，可以自定义自己的上传实现
+ * @attr {boolean} withCredentials - 上传请求时是否携带 cookie，默认 false
+ * @attr {boolean} openFileDialogOnClick - 点击打开文件对话框，默认 true
+ * @attr {UploadLocale} locale - 语言配置
+ * @attr {string} id - 组件 id
+ * @attr {(file: File | Blob) => PromiseLike<string>} previewFile - 自定义文件预览逻辑
+ * @attr {(file: UploadFile<T>, listType?: UploadListType) => React.ReactNode} iconRender - 自定义显示 icon
+ * @attr {(file: UploadFile<T>) => boolean} isImageUrl - 自定义缩略图是否使用 img 标签进行显示
+ * @attr {UploadListProgressProps} progress - 自定义进度条样式
+ * @attr {ItemRender<T>} itemRender - 自定义上传列表项
+ * @attr {number} maxCount - 限制上传数量，当为 1 时始终用最新上传的文件代替当前文件
+ * @attr {React.ReactNode} children - 子元素
+ * @attr {boolean} capture - 原生 input capture 属性
+ * @attr {boolean} hasControlInside - 是否有受控元素在内部
+ * @attr {boolean} pastable - 是否支持粘贴文件，默认 false
+ * @event {(info: UploadChangeParam<UploadFile<T>>) => void} onChange - 上传文件改变时的回调，上传每个阶段都会触发该事件
+ * @event {(event: React.DragEvent<HTMLDivElement>) => void} onDrop - 当文件被拖入上传区域时执行的回调
+ * @event {(file: UploadFile<T>) => void} onPreview - 点击文件链接或预览图标时的回调
+ * @event {(file: UploadFile<T>) => void} onDownload - 点击下载文件时的回调
+ * @event {(file: UploadFile<T>) => void | boolean | Promise<void | boolean>} onRemove - 点击移除文件时的回调，返回值为 false 时不移除
+ */
 export interface UploadProps<T = any>
   extends Pick<RcUploadProps, 'capture' | 'hasControlInside' | 'pastable'> {
   type?: UploadType;

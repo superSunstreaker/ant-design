@@ -54,6 +54,33 @@ export type CalendarSemanticAllType<T = any> = GenerateSemantic<
   CalendarProps<T>
 >;
 
+/**
+ * @summary Calendar 日历 - 按照日历形式展示数据的容器
+ * @attr {string} prefixCls - 设置样式的伪类前缀
+ * @attr {string} className - 自定义类名
+ * @attr {string} rootClassName - 自定义根元素的类名
+ * @attr {React.CSSProperties} style - 自定义样式
+ * @attr {CalendarSemanticAllType<DateType>['classNamesAndFn']} classNames - 自定义组件内部各语义化结构的类名
+ * @attr {CalendarSemanticAllType<DateType>['stylesAndFn']} styles - 自定义组件内部各语义化结构的内联样式
+ * @attr {typeof enUS} locale - 国际化配置
+ * @attr {[DateType, DateType]} validRange - 设置可以显示的日期
+ * @attr {(date: DateType) => boolean} disabledDate - 不可选择的日期
+ * @attr {(date: DateType) => React.ReactNode} dateFullCellRender - 自定义渲染日期单元格（已废弃，请使用 fullCellRender）
+ * @attr {(date: DateType) => React.ReactNode} dateCellRender - 自定义渲染日期单元格（已废弃，请使用 cellRender）
+ * @attr {(date: DateType) => React.ReactNode} monthFullCellRender - 自定义渲染月份单元格（已废弃，请使用 fullCellRender）
+ * @attr {(date: DateType) => React.ReactNode} monthCellRender - 自定义渲染月份单元格（已废弃，请使用 cellRender）
+ * @attr {(date: DateType, info: CellRenderInfo<DateType>) => React.ReactNode} cellRender - 自定义单元格的内容
+ * @attr {(date: DateType, info: CellRenderInfo<DateType>) => React.ReactNode} fullCellRender - 自定义单元格的内容，返回内容覆盖单元格
+ * @attr {HeaderRender<DateType>} headerRender - 自定义头部内容
+ * @attr {DateType} value - 展示日期
+ * @attr {DateType} defaultValue - 默认展示的日期
+ * @attr {CalendarMode} mode - 初始模式，可选 month / year，默认 month
+ * @attr {boolean} fullscreen - 是否全屏显示，默认 true
+ * @attr {boolean} showWeek - 是否显示周数列，默认 false
+ * @event {(date: DateType) => void} onChange - 日期变化回调
+ * @event {(date: DateType, mode: CalendarMode) => void} onPanelChange - 日期面板变化回调
+ * @event {(date: DateType, selectInfo: SelectInfo) => void} onSelect - 选择日期回调，包含来源信息
+ */
 export interface CalendarProps<DateType> {
   prefixCls?: string;
   className?: string;

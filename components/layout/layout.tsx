@@ -14,6 +14,15 @@ export interface GeneratorProps {
   displayName: string;
 }
 
+/**
+ * @summary Layout 布局 - 协助进行页面级整体布局，其下可嵌套 Header / Sider / Content / Footer 或 Layout 本身
+ * @attr {string} prefixCls - 设置样式的 className 前缀
+ * @attr {string} suffixCls - 设置样式的 suffix className
+ * @attr {string} rootClassName - 设置根节点的 className
+ * @attr {boolean} hasSider - 表示子元素里有 Sider，一般不用指定，可用于服务端渲染时避免样式闪动
+ * @attr {React.HTMLAttributes<HTMLDivElement>} className - 自定义容器类名
+ * @attr {React.CSSProperties} style - 自定义容器样式
+ */
 export interface BasicProps extends React.HTMLAttributes<HTMLDivElement> {
   prefixCls?: string;
   suffixCls?: string;

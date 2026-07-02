@@ -22,6 +22,18 @@ const getDefaultTarget = () => {
 };
 
 // Affix
+/**
+ * @summary Affix 固钉 - 将页面元素钉在可视范围
+ * @attr {number} offsetTop - 距离窗口顶部达到指定偏移量后触发，默认 0
+ * @attr {number} offsetBottom - 距离窗口底部达到指定偏移量后触发
+ * @attr {React.CSSProperties} style - 自定义样式
+ * @attr {() => Window | HTMLElement | null} target - 设置 Affix 需要监听其滚动事件的元素，值为一个返回对应 DOM 元素的函数，默认 () => window
+ * @attr {string} prefixCls - 设置样式的伪类前缀
+ * @attr {string} className - 自定义类名
+ * @attr {string} rootClassName - 自定义根元素的类名
+ * @attr {React.ReactNode} children - 固钉内部内容
+ * @event {(affixed?: boolean) => void} onChange - 固定状态改变时触发的回调函数
+ */
 export interface AffixProps {
   /** Triggered when the specified offset is reached from the top of the window */
   offsetTop?: number;

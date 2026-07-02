@@ -103,6 +103,23 @@ export type ImageSemanticType = {
 
 export type ImageSemanticAllType = GenerateSemantic<ImageSemanticType, ImageProps>;
 
+/**
+ * @summary Image 图片 - 可预览的图片，支持加载占位、容错处理和多图预览
+ * @attr {boolean | PreviewConfig} preview - 预览参数，为 false 时禁用，默认 true
+ * @attr {React.CSSProperties} wrapperStyle - 已废弃，请使用 styles.root 代替
+ * @attr {ImageSemanticAllType['classNamesAndFn']} classNames - 用于自定义组件内部各语义化结构的 class，支持对象或函数
+ * @attr {ImageSemanticAllType['stylesAndFn']} styles - 用于自定义组件内部各语义化结构的行内 style，支持对象或函数
+ * @attr {PlaceholderType} placeholder - 加载占位，支持 ReactNode 或配置对象
+ * @attr {string} alt - 图像描述
+ * @attr {string} src - 图片地址
+ * @attr {string} fallback - 加载失败容错地址
+ * @attr {string | number} width - 图像宽度
+ * @attr {string | number} height - 图像高度
+ * @attr {React.HTMLAttributes<HTMLElement>} className - 自定义容器类名
+ * @attr {string} rootClassName - 设置根节点的 className
+ * @attr {React.CSSProperties} style - 自定义容器样式
+ * @event {Event} onError - 加载错误回调
+ */
 export interface ImageProps
   extends Omit<RcImageProps, 'preview' | 'classNames' | 'styles' | 'placeholder'> {
   preview?: boolean | PreviewConfig;

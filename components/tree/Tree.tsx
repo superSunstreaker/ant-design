@@ -130,6 +130,39 @@ export type TreeSemanticType = {
 
 export type TreeSemanticAllType = GenerateSemantic<TreeSemanticType, TreeProps>;
 
+/**
+ * @summary Tree 树形控件 - 多层次的结构列表
+ * @attr {boolean | { showLeafIcon: boolean | TreeLeafIcon }} showLine - 是否展示连接线，默认 false
+ * @attr {string} className - 自定义类名
+ * @attr {object} classNames - 用于自定义组件内部各语义化结构的 class，支持对象或函数
+ * @attr {object} styles - 用于自定义组件内部各语义化结构的行内 style，支持对象或函数
+ * @attr {boolean} multiple - 是否支持点选多个节点（节点本身），默认 false
+ * @attr {boolean} autoExpandParent - 是否自动展开父节点，默认 false
+ * @attr {boolean} checkStrictly - checkable 状态下节点选择完全受控（父子节点选中状态不再关联），默认 false
+ * @attr {boolean} checkable - 节点前添加 Checkbox 复选框，默认 false
+ * @attr {boolean} disabled - 将树禁用，默认 false
+ * @attr {boolean} defaultExpandAll - 默认展开所有树节点，默认 false
+ * @attr {boolean} defaultExpandParent - 默认展开父节点，默认 true
+ * @attr {React.Key[]} defaultExpandedKeys - 默认展开指定的树节点
+ * @attr {React.Key[]} expandedKeys - （受控）展开指定的树节点
+ * @attr {React.Key[] | { checked: React.Key[]; halfChecked: React.Key[] }} checkedKeys - （受控）选中复选框的树节点
+ * @attr {React.Key[]} defaultCheckedKeys - 默认选中复选框的树节点
+ * @attr {React.Key[]} selectedKeys - （受控）设置选中的树节点，多选需设置 multiple 为 true
+ * @attr {React.Key[]} defaultSelectedKeys - 默认选中的树节点
+ * @attr {boolean} selectable - 是否可选中，默认 true
+ * @attr {(node: AntTreeNode) => boolean} filterTreeNode - 按需筛选树节点（高亮），返回 true
+ * @attr {React.Key[]} loadedKeys - （受控）已经加载的节点，需要配合 loadData 使用
+ * @attr {DraggableFn | boolean | DraggableConfig} draggable - 设置节点可拖拽，可以通过 icon: false 关闭拖拽提示图标，默认 false
+ * @attr {React.CSSProperties} style - 自定义样式
+ * @attr {boolean} showIcon - 控制是否展示 icon 节点，默认 false
+ * @attr {TreeIcon} icon - 在标题之前插入自定义图标，需设置 showIcon 为 true
+ * @attr {SwitcherIcon} switcherIcon - 自定义树节点的展开/折叠图标
+ * @attr {React.ReactNode} switcherLoadingIcon - 自定义树节点的加载图标
+ * @attr {string} prefixCls - 样式类名前缀
+ * @attr {React.ReactNode} children - 子节点
+ * @attr {boolean} blockNode - 是否节点占据一行，默认 false
+ * @attr {string} rootClassName - 根节点自定义类名
+ */
 export interface TreeProps<T extends BasicDataNode = DataNode>
   extends Omit<
     RcTreeProps<T>,

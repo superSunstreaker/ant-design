@@ -53,6 +53,41 @@ export type InputNumberSemanticAllType = GenerateSemantic<
   InputNumberProps
 >;
 
+/**
+ * @summary InputNumber 数字输入框 - 通过鼠标或键盘，输入范围内的数值
+ * @attr {string} prefixCls - 设置样式的 className 前缀
+ * @attr {string} rootClassName - 设置根节点的 className
+ * @attr {InputNumberSemanticAllType['classNamesAndFn']} classNames - 用于自定义组件内部各语义化结构的 class，支持对象或函数
+ * @attr {InputNumberSemanticAllType['stylesAndFn']} styles - 用于自定义组件内部各语义化结构的行内 style，支持对象或函数
+ * @attr {React.ReactNode} addonBefore - 已废弃，请使用 Space.Compact 替换，设置前置标签
+ * @attr {React.ReactNode} addonAfter - 已废弃，请使用 Space.Compact 替换，设置后置标签
+ * @attr {React.ReactNode} prefix - 带有前缀图标的 input
+ * @attr {React.ReactNode} suffix - 带有后缀图标的 input
+ * @attr {SizeType} size - 输入框大小，可选值为 large / medium / small
+ * @attr {boolean} disabled - 禁用，默认 false
+ * @attr {boolean} bordered - 已废弃，请使用 variant 替代，是否带边框，默认 true
+ * @attr {InputStatus} status - 设置校验状态，可选值为 error / warning
+ * @attr {boolean | { upIcon?: React.ReactNode; downIcon?: React.ReactNode; }} controls - 是否显示增减按钮，也可设置自定义箭头图标
+ * @attr {Variant} variant - 形态变体，可选值为 outlined / borderless / filled / underlined，默认 outlined
+ * @attr {number | string} step - 每次改变步数，可以为小数，默认 1
+ * @attr {number} min - 最小值
+ * @attr {number} max - 最大值
+ * @attr {number} precision - 数值精度
+ * @attr {boolean} readOnly - 只读，默认 false
+ * @attr {boolean} keyboard - 是否启用键盘快捷行为，默认 true
+ * @attr {boolean} changeOnBlur - 是否在失去焦点时触发 onChange 事件，默认 true
+ * @attr {boolean} changeOnWheel - 允许鼠标滚轮改变数值
+ * @attr {boolean} stringMode - 字符值模式，开启后支持高精度小数，默认 false
+ * @attr {string} mode - 展示输入框或拨轮，可选值为 input / spinner，默认 input
+ * @attr {function} formatter - 指定输入框展示值的格式
+ * @attr {function} parser - 指定从 formatter 里转换回数字的方式
+ * @attr {string} placeholder - 占位符
+ * @attr {number} value - 当前值
+ * @attr {number} defaultValue - 初始值
+ * @event {function} onChange - 变化回调
+ * @event {function} onPressEnter - 按下回车的回调
+ * @event {function} onStep - 点击上下箭头、键盘、滚轮的回调
+ */
 export interface InputNumberProps<T extends ValueType = ValueType>
   extends Omit<RcInputNumberProps<T>, 'prefix' | 'size' | 'controls' | 'classNames' | 'styles'> {
   prefixCls?: string;

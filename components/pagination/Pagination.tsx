@@ -41,6 +41,33 @@ export type PaginationSemanticType = {
 
 export type PaginationSemanticAllType = GenerateSemantic<PaginationSemanticType, PaginationProps>;
 
+/**
+ * @summary Pagination 分页 - 分页器用于分隔长列表，每次只加载一个页面
+ * @attr {boolean | { goButton?: React.ReactNode }} showQuickJumper - 是否可以快速跳转至某页，默认 false
+ * @attr {SizeType} size - 组件尺寸，可选 large / medium / small，默认 medium
+ * @attr {boolean} responsive - 当 size 未指定时，根据屏幕宽度自动调整尺寸
+ * @attr {string} role - 角色属性
+ * @attr {number} totalBoundaryShowSizeChanger - 当 total 大于该值时，showSizeChanger 默认为 true，默认 50
+ * @attr {string} rootClassName - 根节点类名
+ * @attr {boolean | SelectProps} showSizeChanger - 是否展示 pageSize 切换器
+ * @attr {(string | number)[]} pageSizeOptions - 指定每页可以显示多少条，默认 [10, 20, 50, 100]
+ * @attr {PaginationSemanticAllType['classNamesAndFn']} classNames - 自定义组件内部各语义化结构的类名，支持对象或函数
+ * @attr {PaginationSemanticAllType['stylesAndFn']} styles - 自定义组件内部各语义化结构的内联样式，支持对象或函数
+ * @attr {'start' | 'center' | 'end'} align - 对齐方式
+ * @attr {number} current - 当前页数
+ * @attr {number} defaultCurrent - 默认的当前页数，默认 1
+ * @attr {number} defaultPageSize - 默认的每页条数，默认 10
+ * @attr {boolean} disabled - 禁用分页
+ * @attr {boolean} hideOnSinglePage - 只有一页时是否隐藏分页器，默认 false
+ * @attr {number} pageSize - 每页条数
+ * @attr {boolean} showLessItems - 是否显示较少页面内容，默认 false
+ * @attr {boolean} showTitle - 是否显示原生 tooltip 页码提示，默认 true
+ * @attr {function} showTotal - 用于显示数据总量和当前数据顺序
+ * @attr {boolean | { readOnly?: boolean }} simple - 当添加该属性时，显示为简单分页
+ * @attr {number} total - 数据总数，默认 0
+ * @event {function} onChange - 页码或 pageSize 改变的回调，参数是改变后的页码及每页条数
+ * @event {function} onShowSizeChange - pageSize 变化的回调，参数为 current 和 size
+ */
 export interface PaginationProps
   extends Omit<RcPaginationProps, 'showSizeChanger' | 'pageSizeOptions' | 'classNames' | 'styles'> {
   showQuickJumper?: boolean | { goButton?: React.ReactNode };

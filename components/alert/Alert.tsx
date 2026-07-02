@@ -44,6 +44,34 @@ export type AlertSemanticType = {
 };
 export type AlertSemanticAllType = GenerateSemantic<AlertSemanticType, AlertProps>;
 
+/**
+ * @summary Alert 警告提示 - 警告提示，展现需要关注的信息
+ * @attr {'success' | 'info' | 'warning' | 'error'} type - 指定警告提示的样式，默认 info，banner 模式下默认 warning
+ * @attr {'outlined' | 'filled'} variant - 警告提示样式变体，默认 outlined
+ * @attr {boolean | ClosableType} closable - 可关闭配置，默认 false
+ * @attr {React.ReactNode} closeText - 自定义关闭文案（已废弃，请使用 closable.closeIcon）
+ * @attr {React.ReactNode} title - 警告提示内容
+ * @attr {React.ReactNode} message - 警告提示内容（已废弃，请使用 title）
+ * @attr {React.ReactNode} description - 警告提示的辅助性文字介绍
+ * @attr {React.MouseEventHandler<HTMLButtonElement>} onClose - 关闭时触发的回调函数（已废弃，请使用 closable.onClose）
+ * @attr {() => void} afterClose - 关闭动画结束后触发的回调函数（已废弃，请使用 closable.afterClose）
+ * @attr {boolean} showIcon - 是否显示辅助图标，默认 false，banner 模式下默认 true
+ * @attr {string} role - ARIA role 属性
+ * @attr {React.CSSProperties} style - 自定义样式
+ * @attr {string} prefixCls - 设置样式的伪类前缀
+ * @attr {string} className - 自定义类名
+ * @attr {AlertSemanticAllType['classNamesAndFn']} classNames - 自定义组件内部各语义化结构的类名
+ * @attr {AlertSemanticAllType['stylesAndFn']} styles - 自定义组件内部各语义化结构的内联样式
+ * @attr {string} rootClassName - 自定义根元素的类名
+ * @attr {boolean} banner - 是否用作顶部公告，默认 false
+ * @attr {React.ReactNode} icon - 自定义图标，showIcon 为 true 时有效
+ * @attr {React.ReactNode} closeIcon - 自定义关闭图标（已废弃，请使用 closable.closeIcon）
+ * @attr {React.ReactNode} action - 自定义操作项
+ * @attr {string} id - 元素 id
+ * @event {React.MouseEventHandler<HTMLDivElement>} onMouseEnter - 鼠标移入时触发
+ * @event {React.MouseEventHandler<HTMLDivElement>} onMouseLeave - 鼠标移出时触发
+ * @event {React.MouseEventHandler<HTMLDivElement>} onClick - 点击时触发
+ */
 export interface AlertProps {
   /** Type of Alert styles, options:`success`, `info`, `warning`, `error` */
   type?: 'success' | 'info' | 'warning' | 'error';

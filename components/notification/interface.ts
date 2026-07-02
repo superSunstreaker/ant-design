@@ -51,6 +51,31 @@ export type NotificationSemanticType = {
 
 export type NotificationSemanticAllType = GenerateSemantic<NotificationSemanticType, ArgsProps>;
 
+/**
+ * @summary Notification 通知提醒框 - 全局展示通知提醒信息
+ * @attr {React.ReactNode} message - 通知提醒标题（已废弃，请使用 title 替换）
+ * @attr {React.ReactNode} title - 通知提醒标题
+ * @attr {React.ReactNode} description - 通知提醒内容
+ * @attr {React.ReactNode} btn - 自定义按钮组（已废弃，请使用 actions 替换）
+ * @attr {React.ReactNode} actions - 自定义按钮组
+ * @attr {React.Key} key - 当前通知唯一标志
+ * @attr {number | false} duration - 默认 4.5 秒后自动关闭，配置为 0 或 false 则不会自动关闭，默认 4.5
+ * @attr {boolean} showProgress - 显示自动关闭通知框的进度条
+ * @attr {boolean} pauseOnHover - 悬停时是否暂停计时器，默认 true
+ * @attr {React.ReactNode} icon - 自定义图标
+ * @attr {NotificationPlacement} placement - 弹出位置，可选 top / topLeft / topRight / bottom / bottomLeft / bottomRight，默认 topRight
+ * @attr {React.CSSProperties} style - 自定义内联样式
+ * @attr {string} className - 自定义 CSS class
+ * @attr {NotificationSemanticAllType['classNamesAndFn']} classNames - 用于自定义组件内部各语义化结构的 class，支持对象或函数
+ * @attr {NotificationSemanticAllType['stylesAndFn']} styles - 用于自定义组件内部各语义化结构的行内 style，支持对象或函数
+ * @attr {IconType} type - 通知类型，可选 success / info / error / warning
+ * @attr {React.ReactNode} closeIcon - 自定义关闭图标
+ * @attr {boolean | ClosableType} closable - 是否显示右上角的关闭按钮，默认 true
+ * @attr {DivProps} props - 透传至通知 div 上的 props 对象
+ * @attr {'alert' | 'status'} role - 供屏幕阅读器识别的通知内容语义，默认 alert
+ * @event {function} onClick - 点击通知时触发的回调函数
+ * @event {function} onClose - 当通知关闭时触发
+ */
 export interface ArgsProps {
   /** @deprecated Please use `title` instead */
   message?: React.ReactNode;

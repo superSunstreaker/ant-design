@@ -68,6 +68,32 @@ export interface SliderTooltipProps extends AbstractTooltipProps {
   autoAdjustOverflow?: boolean;
 }
 
+/**
+ * @summary Slider 滑动输入条 - 滑动型输入器，展示当前值和可选范围
+ * @attr {number} min - 最小值，默认 0
+ * @attr {number} max - 最大值，默认 100
+ * @attr {number | null} step - 步长，取值必须大于 0 且可被 (max - min) 整除，默认 1
+ * @attr {SliderMarks} marks - 刻度标记
+ * @attr {boolean} dots - 是否只能拖拽到刻度上，默认 false
+ * @attr {boolean} included - marks 不为空时有效，true 表示包含关系，false 表示并列，默认 true
+ * @attr {boolean | boolean[]} disabled - 是否禁用，可为数组以禁用 range 模式下特定 handle，默认 false
+ * @attr {boolean} keyboard - 是否支持键盘操作，默认 true
+ * @attr {'horizontal' | 'vertical'} orientation - 排列方向，默认 horizontal
+ * @attr {boolean} vertical - 是否垂直方向，与 orientation 同时存在时以 orientation 优先，默认 false
+ * @attr {boolean} reverse - 是否反向坐标轴，默认 false
+ * @attr {SliderTooltipProps} tooltip - 设置 Tooltip 相关属性
+ * @attr {boolean} autoFocus - 是否自动获取焦点
+ * @attr {string} prefixCls - 样式类名前缀
+ * @attr {string} className - 自定义类名
+ * @attr {string} rootClassName - 根节点自定义类名
+ * @attr {string} id - 元素 id
+ * @attr {React.CSSProperties} style - 自定义样式
+ * @attr {object} classNames - 语义化 className 配置，支持对象或函数
+ * @attr {object} styles - 语义化 style 配置，支持对象或函数
+ * @attr {number} tabIndex - tabindex 属性
+ * @event {React.FocusEventHandler<HTMLDivElement>} onFocus - 获得焦点时触发
+ * @event {React.FocusEventHandler<HTMLDivElement>} onBlur - 失去焦点时触发
+ */
 export interface SliderBaseProps {
   prefixCls?: string;
   reverse?: boolean;

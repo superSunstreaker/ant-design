@@ -90,6 +90,32 @@ export type ProgressDotRender = (
   },
 ) => React.ReactNode;
 
+/**
+ * @summary Steps 步骤条 - 引导用户按照流程完成任务的导航条
+ * @attr {number} current - 指定当前步骤，从 0 开始记数，默认 0
+ * @attr {number} initial - 起始序号，从 0 开始记数，默认 0
+ * @attr {StepItem[]} items - 配置步骤项内容，默认 []
+ * @attr {number} percent - 当前 process 步骤显示的进度条进度
+ * @attr {'wait' | 'process' | 'finish' | 'error'} status - 指定当前步骤的状态，默认 process
+ * @attr {'default' | 'navigation' | 'inline' | 'panel' | 'dot'} type - 步骤条类型，默认 default
+ * @attr {'horizontal' | 'vertical'} orientation - 指定步骤条方向，默认 horizontal
+ * @attr {'horizontal' | 'vertical'} direction - 指定步骤条方向，已废弃，请使用 orientation
+ * @attr {'horizontal' | 'vertical'} titlePlacement - 指定标签放置位置，默认 horizontal
+ * @attr {'horizontal' | 'vertical'} labelPlacement - 指定标签放置位置，已废弃，请使用 titlePlacement
+ * @attr {boolean | ProgressDotRender} progressDot - 点状步骤条，已废弃，请使用 type="dot"
+ * @attr {boolean} responsive - 屏幕宽度小于 532px 时自动变为垂直模式，默认 true
+ * @attr {boolean} ellipsis - 是否省略
+ * @attr {number} maxCount - 最大可见步骤项数量（>= 3）
+ * @attr {number} offset - 设置偏移，仅在 type 为 inline 时生效
+ * @attr {IconRenderType} iconRender - 自定义渲染图标
+ * @attr {'filled' | 'outlined'} variant - 设置样式变体，默认 filled
+ * @attr {Exclude<SizeType, 'large'> | 'default'} size - 指定大小，可选值为 middle / small，默认 middle
+ * @attr {string} className - 自定义类名
+ * @attr {string} rootClassName - 根节点自定义类名
+ * @attr {object} classNames - 语义化 className 配置，支持对象或函数
+ * @attr {object} styles - 语义化 style 配置，支持对象或函数
+ * @event {(current: number) => void} onChange - 点击切换步骤时触发
+ */
 export interface BaseStepsProps {
   // Style
   className?: string;

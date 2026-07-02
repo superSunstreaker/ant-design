@@ -7,6 +7,10 @@ import type { BaseTypographyProps, TypographySemanticType } from './Base';
 import { useTypographySemantic } from './hooks/useTypographySemantic';
 import useStyle from './style';
 
+/**
+ * @summary Typography 排版 - 文本的基本格式
+ * @attr {C} component - 设置根节点标签类型，仅内部使用
+ */
 export interface TypographyProps<C extends keyof JSX.IntrinsicElements = any>
   extends BaseTypographyProps {
   /** @internal */

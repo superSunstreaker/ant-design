@@ -50,6 +50,30 @@ export type ListSize = 'small' | 'default' | 'large';
 
 export type ListItemLayout = 'horizontal' | 'vertical';
 
+/**
+ * @summary List 列表 - 最基础的列表展示，可承载文字、列表、图片、段落，常用于后台数据展示页面
+ * @attr {boolean} bordered - 是否展示边框，默认 false
+ * @attr {string} className - 自定义容器类名
+ * @attr {string} rootClassName - 设置根节点的 className
+ * @attr {React.CSSProperties} style - 自定义容器样式
+ * @attr {React.ReactNode} children - 子元素
+ * @attr {T[]} dataSource - 列表数据源
+ * @attr {React.ReactNode} extra - 额外内容
+ * @attr {ListGridType} grid - 列表栅格配置
+ * @attr {string} id - 列表 id
+ * @attr {ListItemLayout} itemLayout - 设置 List.Item 布局，可选值为 horizontal / vertical
+ * @attr {boolean | SpinProps} loading - 当卡片内容还在加载中时，可以用 loading 展示一个占位，默认 false
+ * @attr {React.ReactNode} loadMore - 加载更多
+ * @attr {PaginationConfig | false} pagination - 对应的 pagination 配置，设置 false 不显示，默认 false
+ * @attr {string} prefixCls - 设置样式的 className 前缀
+ * @attr {((item: T) => React.Key) | keyof T} rowKey - 自定义每一行的 key 的获取方式，默认 "key"
+ * @attr {(item: T, index: number) => React.ReactNode} renderItem - 当使用 dataSource 时，自定义渲染列表项
+ * @attr {ListSize} size - list 的尺寸，可选值为 default / large / small，默认 default
+ * @attr {boolean} split - 是否展示分割线，默认 true
+ * @attr {React.ReactNode} header - 列表头部
+ * @attr {React.ReactNode} footer - 列表底部
+ * @attr {ListLocale} locale - 默认文案设置，目前包括空数据文案
+ */
 export interface ListProps<T> {
   bordered?: boolean;
   className?: string;

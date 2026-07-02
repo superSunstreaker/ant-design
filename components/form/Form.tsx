@@ -60,6 +60,32 @@ export type FormSemanticType = {
 
 export type FormSemanticAllType = GenerateSemantic<FormSemanticType, FormProps>;
 
+/**
+ * @summary Form 表单 - 高性能表单控件，自带数据域管理，包含数据录入、校验以及对应样式
+ * @attr {FormSemanticAllType['classNamesAndFn']} classNames - 用于自定义组件内部各语义化结构的 class，支持对象或函数
+ * @attr {FormSemanticAllType['stylesAndFn']} styles - 用于自定义组件内部各语义化结构的行内 style，支持对象或函数
+ * @attr {string} prefixCls - 设置样式的 className 前缀
+ * @attr {boolean} colon - 配置 Form.Item 的 colon 默认值，表示是否显示 label 后面的冒号（仅在 layout 为 horizontal 时有效），默认 true
+ * @attr {string} name - 表单名称，会作为表单字段 id 前缀使用
+ * @attr {FormLayout} layout - 表单布局，可选值为 horizontal / vertical / inline，默认 horizontal
+ * @attr {FormLabelAlign} labelAlign - label 标签的文本对齐方式，可选值为 left / right，默认 right
+ * @attr {boolean} labelWrap - label 标签的文本换行方式，默认 false
+ * @attr {ColProps} labelCol - label 标签布局，同 Col 组件
+ * @attr {ColProps} wrapperCol - 需要为输入控件设置布局样式时使用，用法同 labelCol
+ * @attr {FormInstance<Values>} form - 经 Form.useForm() 创建的 form 控制实例，不提供时会自动创建
+ * @attr {FeedbackIcons} feedbackIcons - 当 Form.Item 有 hasFeedback 属性时可以自定义图标
+ * @attr {SizeType} size - 设置字段组件的尺寸（仅限 antd 组件），可选值为 small / medium / large
+ * @attr {boolean} disabled - 设置表单组件禁用，仅对 antd 组件有效，默认 false
+ * @attr {ScrollFocusOptions | boolean} scrollToFirstError - 提交失败自动滚动到第一个错误字段，默认 false
+ * @attr {RequiredMark} requiredMark - 必选样式，可以切换为必选或者可选展示样式，默认 true
+ * @attr {string} rootClassName - 设置根节点的 className
+ * @attr {Variant} variant - 表单内控件变体，可选值为 outlined / borderless / filled / underlined，默认 outlined
+ * @attr {FormTooltipProps} tooltip - 配置提示属性
+ * @event {function} onFieldsChange - 字段更新时触发回调事件
+ * @event {function} onFinish - 提交表单且数据验证成功后回调事件
+ * @event {function} onFinishFailed - 提交表单且数据验证失败后回调事件
+ * @event {function} onValuesChange - 字段值更新时触发回调事件
+ */
 export interface FormProps<Values = any> extends Omit<RcFormProps<Values>, 'form'> {
   classNames?: FormSemanticAllType['classNamesAndFn'];
   styles?: FormSemanticAllType['stylesAndFn'];

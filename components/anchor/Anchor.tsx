@@ -70,6 +70,28 @@ export type AnchorSemanticType = {
 
 export type AnchorSemanticAllType = GenerateSemantic<AnchorSemanticType, AnchorProps>;
 
+/**
+ * @summary Anchor 锚点 - 用于跳转到页面指定位置
+ * @attr {string} prefixCls - 设置样式的伪类前缀
+ * @attr {string} className - 自定义类名
+ * @attr {string} rootClassName - 自定义根元素的类名
+ * @attr {React.CSSProperties} style - 自定义样式
+ * @attr {AnchorSemanticAllType['classNamesAndFn']} classNames - 自定义组件内部各语义化结构的类名
+ * @attr {AnchorSemanticAllType['stylesAndFn']} styles - 自定义组件内部各语义化结构的内联样式
+ * @attr {React.ReactNode} children - 子元素（已废弃，请使用 items）
+ * @attr {number} offsetTop - 距离窗口顶部达到指定偏移量后触发
+ * @attr {number} bounds - 锚点区域边界，默认 5
+ * @attr {boolean | Omit<AffixProps, 'offsetTop' | 'target' | 'children'>} affix - 固定模式，默认 true
+ * @attr {boolean} showInkInFixed - affix={false} 时是否显示小方块，默认 false
+ * @attr {() => AnchorContainer} getContainer - 指定滚动的容器，默认 () => window
+ * @attr {(activeLink: string) => string} getCurrentAnchor - 自定义高亮的锚点
+ * @attr {number} targetOffset - 锚点滚动偏移量，默认与 offsetTop 相同
+ * @attr {AnchorLinkItemProps[]} items - 数据化配置选项内容，支持通过 children 嵌套
+ * @attr {AnchorDirection} direction - 设置导航方向，可选 vertical / horizontal，默认 vertical
+ * @attr {boolean} replace - 替换浏览器历史记录中项目的 href 而不是推送它，默认 false
+ * @event {(e: React.MouseEvent<HTMLElement>, link: { title: React.ReactNode; href: string }) => void} onClick - 点击锚点链接时触发
+ * @event {(currentActiveLink: string) => void} onChange - 监听锚点链接改变
+ */
 export interface AnchorProps {
   prefixCls?: string;
   className?: string;

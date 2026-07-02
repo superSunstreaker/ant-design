@@ -29,6 +29,24 @@ export interface WatermarkText {
 
 export type WatermarkContent = string | WatermarkText;
 
+/**
+ * @summary Watermark 水印 - 给页面的某个区域加上水印
+ * @attr {number} zIndex - 追加的水印元素的 z-index
+ * @attr {number} rotate - 水印绘制时旋转的角度，单位 °，默认 -22
+ * @attr {number} width - 水印的宽度，content 的默认值为自身的宽度，默认 120
+ * @attr {number} height - 水印的高度，content 的默认值为自身的高度，默认 64
+ * @attr {string} image - 图片源，建议导出 2 倍或 3 倍图，优先级高（支持 base64 格式）
+ * @attr {WatermarkContent | WatermarkContent[]} content - 水印文字内容
+ * @attr {WatermarkFont} font - 文字样式
+ * @attr {React.CSSProperties} style - 自定义样式
+ * @attr {string} className - 自定义类名
+ * @attr {string} rootClassName - 根节点自定义类名
+ * @attr {[number, number]} gap - 水印之间的间距，默认 [100, 100]
+ * @attr {[number, number]} offset - 水印距离容器左上角的偏移量，默认为 gap/2
+ * @attr {React.ReactNode} children - 子元素
+ * @attr {boolean} inherit - 是否将水印传导给弹出组件如 Modal、Drawer，默认 true
+ * @event {() => void} onRemove - 水印因 DOM 变更被移除时触发的回调
+ */
 export interface WatermarkProps {
   zIndex?: number;
   rotate?: number;

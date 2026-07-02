@@ -70,6 +70,22 @@ export type BreadcrumbSemanticAllType<T extends AnyObject = AnyObject> = Generat
   BreadcrumbProps<T>
 >;
 
+/**
+ * @summary Breadcrumb 面包屑 - 显示当前页面在系统层级结构中的位置，并能向上返回
+ * @attr {string} prefixCls - 设置样式的伪类前缀
+ * @attr {T} params - 路由的参数
+ * @attr {React.ReactNode} separator - 分隔符自定义，默认 /
+ * @attr {React.ReactNode} dropdownIcon - 自定义下拉图标，默认 <DownOutlined />
+ * @attr {React.CSSProperties} style - 自定义样式
+ * @attr {string} className - 自定义类名
+ * @attr {string} rootClassName - 自定义根元素的类名
+ * @attr {React.ReactNode} children - 子元素
+ * @attr {ItemType[]} routes - 路由栈信息（已废弃，请使用 items）
+ * @attr {ItemType[]} items - 路由栈信息（推荐使用）
+ * @attr {BreadcrumbSemanticAllType<T>['classNamesAndFn']} classNames - 自定义组件内部各语义化结构的类名
+ * @attr {BreadcrumbSemanticAllType<T>['stylesAndFn']} styles - 自定义组件内部各语义化结构的内联样式
+ * @attr {(route: ItemType, params: T, routes: ItemType[], paths: string[]) => React.ReactNode} itemRender - 自定义链接函数，和 react-router 配合使用
+ */
 export interface BreadcrumbProps<T extends AnyObject = AnyObject> {
   prefixCls?: string;
   params?: T;

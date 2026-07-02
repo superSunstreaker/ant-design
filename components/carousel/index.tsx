@@ -14,6 +14,23 @@ export type CarouselEffect = 'scrollx' | 'fade';
 export type DotPlacement = 'top' | 'bottom' | 'start' | 'end';
 
 // Carousel
+/**
+ * @summary Carousel 走马灯 - 一组轮播的区域，用于内容空间不足时收纳展示平级内容
+ * @attr {CarouselEffect} effect - 动画效果，可选值为 scrollx / fade，默认 scrollx
+ * @attr {React.CSSProperties} style - 容器样式
+ * @attr {string} prefixCls - 设置样式的伪类前缀
+ * @attr {string} rootClassName - 设置根节点的 DOM 类名
+ * @attr {string} id - 容器 id
+ * @attr {number} slickGoTo - 切换到指定面板索引
+ * @attr {DotPlacement} dotPlacement - 面板指示点位置，可选值为 top / bottom / start / end，默认 bottom
+ * @attr {DotPlacement} dotPosition - 已废弃，请使用 dotPlacement 替代
+ * @attr {React.ReactNode} children - 走马灯内容元素
+ * @attr {boolean | { className?: string }} dots - 是否显示面板指示点，默认 true
+ * @attr {boolean} waitForAnimate - 是否等待切换动画，默认 false
+ * @attr {boolean | { dotDuration?: boolean }} autoplay - 是否自动切换，可指定 dotDuration 展示指示点进度条，默认 false
+ * @event {(current: number) => void} afterChange - 切换面板后的回调
+ * @event {(current: number, next: number) => void} beforeChange - 切换面板前的回调
+ */
 export interface CarouselProps extends Omit<Settings, 'dots' | 'dotsClass' | 'autoplay'> {
   effect?: CarouselEffect;
   style?: React.CSSProperties;

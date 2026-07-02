@@ -103,6 +103,19 @@ export type MenuStylesType =
   | MenuStylesSchemaType
   | ((info: { props: MenuProps }) => MenuStylesSchemaType);
 
+/**
+ * @summary Menu 导航菜单 - 为页面和功能提供导航的菜单列表
+ * @attr {MenuTheme} theme - 主题颜色，可选值为 light / dark，默认 light
+ * @attr {number} inlineIndent - inline 模式的菜单缩进宽度，默认 24
+ * @attr {false | TooltipProps} tooltip - 配置 inline 折叠时的 MenuItem 悬浮提示，设为 false 可关闭
+ * @attr {ItemType[]} items - 菜单内容
+ * @attr {MenuClassNamesType} classNames - 用于自定义组件内部各语义化结构的 class，支持对象或函数
+ * @attr {MenuStylesType} styles - 用于自定义组件内部各语义化结构的行内 style，支持对象或函数
+ * @event {function} onClick - 点击 MenuItem 调用此函数，参数为 { key, keyPath, domEvent, itemData }
+ * @event {function} onDeselect - 取消选中时调用，仅在 multiple 生效，参数为 { key, keyPath, selectedKeys, domEvent, itemData }
+ * @event {function} onOpenChange - SubMenu 展开/关闭的回调，参数为 openKeys: string[]
+ * @event {function} onSelect - 被选中时调用，参数为 { key, keyPath, selectedKeys, domEvent, itemData }
+ */
 export interface MenuProps
   extends Omit<
     RcMenuProps,

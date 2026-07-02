@@ -40,6 +40,29 @@ export type CollapseSemanticType = {
 
 export type CollapseSemanticAllType = GenerateSemantic<CollapseSemanticType, CollapseProps>;
 
+/**
+ * @summary Collapse 折叠面板 - 可以折叠/展开的内容区域，用于对复杂区域进行分组和隐藏
+ * @attr {Array<string | number> | string | number} activeKey - 当前激活 tab 面板的 key
+ * @attr {Array<string | number> | string | number} defaultActiveKey - 初始化选中面板的 key
+ * @attr {boolean} accordion - 手风琴模式，默认 false
+ * @attr {boolean} destroyInactivePanel - 已废弃，请使用 destroyOnHidden 替代
+ * @attr {boolean} destroyOnHidden - 销毁折叠隐藏的面板，默认 false
+ * @attr {React.CSSProperties} style - 容器样式
+ * @attr {string} className - 容器类名
+ * @attr {string} rootClassName - 根节点类名
+ * @attr {boolean} bordered - 带边框风格的折叠面板，默认 true
+ * @attr {string} prefixCls - 设置样式的伪类前缀
+ * @attr {(panelProps: PanelProps) => React.ReactNode} expandIcon - 自定义切换图标
+ * @attr {ExpandIconPlacement} expandIconPlacement - 设置图标位置，可选值为 start / end，默认 start
+ * @attr {ExpandIconPlacement} expandIconPosition - 已废弃，请使用 expandIconPlacement 替代
+ * @attr {boolean} ghost - 使折叠面板透明且无边框，默认 false
+ * @attr {SizeType} size - 设置折叠面板大小，可选值为 large / medium / small，默认 medium
+ * @attr {CollapsibleType} collapsible - 所有子面板是否可折叠或指定可折叠触发区域
+ * @attr {React.ReactNode} children - 已废弃，请使用 items 替代
+ * @attr {CollapseSemanticAllType['classNamesAndFn']} classNames - 自定义各语义化结构的 class
+ * @attr {CollapseSemanticAllType['stylesAndFn']} styles - 自定义各语义化结构的行内 style
+ * @event {(key: string[]) => void} onChange - 切换面板的回调
+ */
 export interface CollapseProps extends Pick<RcCollapseProps, 'items'> {
   activeKey?: Array<string | number> | string | number;
   defaultActiveKey?: Array<string | number> | string | number;

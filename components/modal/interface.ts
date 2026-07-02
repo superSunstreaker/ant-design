@@ -63,6 +63,40 @@ interface ModalCommonProps
   styles?: ModalSemanticAllType['stylesAndFn'];
 }
 
+/**
+ * @summary Modal 对话框 - 展示一个对话框，提供标题、内容区、操作区
+ * @attr {boolean} open - 对话框是否可见
+ * @attr {boolean} confirmLoading - 确定按钮 loading，默认 false
+ * @attr {React.ReactNode} title - 标题
+ * @attr {React.ReactNode} footer - 底部内容，当不需要默认底部按钮时，可以设为 footer={null}
+ * @attr {boolean | ClosableType} closable - 是否显示右上角的关闭按钮，默认 true
+ * @attr {React.ReactNode} closeIcon - 自定义关闭图标，设为 null 或 false 时隐藏关闭按钮
+ * @attr {boolean} centered - 垂直居中展示 Modal，默认 false
+ * @attr {string | number | Partial<Record<Breakpoint, string | number>>} width - 宽度，默认 520
+ * @attr {React.ReactNode} okText - 确认按钮文字，默认 确定
+ * @attr {LegacyButtonType} okType - 确认按钮类型，默认 primary
+ * @attr {React.ReactNode} cancelText - 取消按钮文字，默认 取消
+ * @attr {ButtonProps} okButtonProps - ok 按钮 props
+ * @attr {ButtonProps} cancelButtonProps - cancel 按钮 props
+ * @attr {boolean} forceRender - 强制渲染 Modal，默认 false
+ * @attr {boolean} destroyOnHidden - 关闭时销毁 Modal 里的子元素，默认 false
+ * @attr {boolean} keyboard - 是否支持键盘 esc 关闭，默认 true
+ * @attr {MaskType} mask - 遮罩效果，默认 true
+ * @attr {boolean} maskClosable - 点击蒙层是否允许关闭（已废弃，请使用 mask.closable），默认 true
+ * @attr {boolean} loading - 显示骨架屏
+ * @attr {boolean} scrollLock - 弹窗打开时是否锁定 body 滚动，默认 true
+ * @attr {React.CSSProperties} style - 可用于设置浮层的样式，调整浮层位置等
+ * @attr {string} className - 容器类名
+ * @attr {string} wrapClassName - 对话框外层容器的类名
+ * @attr {number} zIndex - 设置 Modal 的 z-index，默认 1000
+ * @attr {string | HTMLElement | getContainerFunc | false} getContainer - 指定 Modal 挂载的节点，false 为挂载在当前位置，默认 document.body
+ * @attr {React.ReactNode} children - 子元素
+ * @attr {FocusableConfig} focusable - 对话框内焦点管理的配置
+ * @event {React.MouseEvent<HTMLButtonElement>} onOk - 点击确定回调
+ * @event {React.MouseEvent<HTMLButtonElement> | React.KeyboardEvent<HTMLElement>} onCancel - 点击遮罩层或右上角叉或取消按钮的回调
+ * @event {function} afterClose - Modal 完全关闭后的回调
+ * @event {(open: boolean) => void} afterOpenChange - 打开和关闭 Modal 时动画结束后的回调
+ */
 export interface ModalProps extends ModalCommonProps {
   /** Whether the modal dialog is visible or not */
   open?: boolean;

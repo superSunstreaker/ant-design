@@ -125,6 +125,69 @@ export interface InternalSelectProps<
   showSearch?: boolean | (SearchConfig<OptionType> & { searchIcon?: React.ReactNode });
 }
 
+/**
+ * @summary Select 选择器 - 下拉选择器，用于代替原生选择器或实现更优雅的多选器
+ * @attr {'multiple' | 'tags'} mode - Select 的模式，可选值为 multiple / tags
+ * @attr {ValueType} value - 指定当前选中的条目，多选时为数组
+ * @attr {ValueType} defaultValue - 指定默认选中的条目
+ * @attr {(Option | RawValue)[]} options - 数据化配置选项内容
+ * @attr {'large' | 'middle' | 'small'} size - 选择框大小，默认 middle
+ * @attr {boolean} disabled - 是否禁用，默认 false
+ * @attr {'outlined' | 'borderless' | 'filled' | 'underlined'} variant - 形态变体，默认 outlined
+ * @attr {'error' | 'warning'} status - 设置校验状态
+ * @attr {boolean} allowClear - 自定义清除按钮，默认 false
+ * @attr {boolean | SearchConfig} showSearch - 配置是否可搜索，单选默认 false，多选默认 true
+ * @attr {boolean} loading - 加载中状态，默认 false
+ * @attr {React.ReactNode} loadingIcon - 自定义的加载图标
+ * @attr {React.ReactNode} prefix - 自定义前缀
+ * @attr {React.ReactNode} suffixIcon - 自定义的选择框后缀图标
+ * @attr {React.ReactNode} menuItemSelectedIcon - 自定义多选时当前选中条目的图标
+ * @attr {React.ReactNode} removeIcon - 自定义的多选框清除图标
+ * @attr {React.ReactNode} clearIcon - 自定义清除图标
+ * @attr {number} listHeight - 设置弹窗滚动高度，默认 256
+ * @attr {number} listItemHeight - 列表项高度
+ * @attr {number} maxCount - 指定可选中的最多数量，仅在 multiple 或 tags 模式下生效
+ * @attr {number | 'responsive'} maxTagCount - 最多显示多少个 tag
+ * @attr {React.ReactNode | ((omittedValues) => ReactNode)} maxTagPlaceholder - 隐藏 tag 时显示的内容
+ * @attr {number} maxTagTextLength - 最大显示的 tag 文本长度
+ * @attr {boolean} labelInValue - 是否把每个选项的 label 包装到 value 中，默认 false
+ * @attr {boolean} defaultActiveFirstOption - 是否默认高亮第一个选项，默认 true
+ * @attr {boolean} defaultOpen - 是否默认展开下拉菜单
+ * @attr {boolean} open - 是否展开下拉菜单
+ * @attr {React.ReactNode} notFoundContent - 当下拉列表为空时显示的内容，默认 Not Found
+ * @attr {string} optionLabelProp - 回填到选择框的 Option 的属性值，默认 children
+ * @attr {string} placeholder - 选择框默认文本
+ * @attr {'bottomLeft' | 'bottomRight' | 'topLeft' | 'topRight'} placement - 选择框弹出的位置，默认 bottomLeft
+ * @attr {boolean} popupMatchSelectWidth - 下拉菜单和选择器是否同宽，默认 true
+ * @attr {(originNode: ReactNode) => ReactNode} popupRender - 自定义下拉框内容
+ * @attr {boolean} virtual - 设置 false 时关闭虚拟滚动，默认 true
+ * @attr {object} fieldNames - 自定义节点 label、value、options、groupLabel 的字段
+ * @attr {string} prefixCls - 样式类名前缀
+ * @attr {string} className - 自定义类名
+ * @attr {string} rootClassName - 根节点自定义类名
+ * @attr {string} popupClassName - 下拉菜单的 className，已废弃，请使用 classNames.popup.root
+ * @attr {string} dropdownClassName - 下拉菜单的 className，已废弃，请使用 classNames.popup.root
+ * @attr {React.CSSProperties} dropdownStyle - 下拉菜单的 style，已废弃，请使用 styles.popup.root
+ * @attr {React.CSSProperties} style - 自定义样式
+ * @attr {object} classNames - 语义化 className 配置，支持对象或函数
+ * @attr {object} styles - 语义化 style 配置，支持对象或函数
+ * @attr {(props) => ReactNode} tagRender - 自定义 tag 内容 render，仅在 multiple 或 tags 时生效
+ * @attr {(props: LabelInValueType) => ReactNode} labelRender - 自定义当前选中的 label 内容 render
+ * @attr {string[] | ((input: string) => string[])} tokenSeparators - 自动分词的分隔符或自定义分词函数
+ * @attr {function} optionRender - 自定义渲染下拉选项
+ * @event {(value, option) => void} onChange - 选中 option 或 input 的 value 变化时触发
+ * @event {(value: string | number | LabeledValue) => void} onSelect - 被选中时调用
+ * @event {(value: string | number | LabeledValue) => void} onDeselect - 取消选中时调用，仅在 multiple 或 tags 模式下生效
+ * @event {function} onClear - 清除内容时回调
+ * @event {(visible: boolean) => void} onOpenChange - 展开下拉菜单的回调
+ * @event {(event: FocusEvent) => void} onFocus - 获得焦点时回调
+ * @event {function} onBlur - 失去焦点时回调
+ * @event {(event: KeyboardEvent) => void} onInputKeyDown - 按键按下时回调
+ * @event {(event: UIEvent) => void} onPopupScroll - 下拉列表滚动时的回调
+ * @event {(value: string | number | LabeledValue) => void} onActive - 键盘和鼠标交互时触发
+ * @event {(value: string) => void} onSearch - 文本框值变化时回调
+ * @event {(open: boolean) => void} onDropdownVisibleChange - 展开下拉菜单的回调，已废弃，请使用 onOpenChange
+ */
 export interface SelectProps<
   ValueType = any,
   OptionType extends BaseOptionType | DefaultOptionType = DefaultOptionType,

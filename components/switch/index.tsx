@@ -37,6 +37,30 @@ export type SwitchSemanticType = {
 
 export type SwitchSemanticAllType = GenerateSemantic<SwitchSemanticType, SwitchProps>;
 
+/**
+ * @summary Switch 开关 - 使用开关切换两种状态之间
+ * @attr {boolean} checked - 指定当前是否选中，默认 false
+ * @attr {boolean} defaultChecked - 初始是否选中，默认 false
+ * @attr {boolean} value - checked 的别名
+ * @attr {boolean} defaultValue - defaultChecked 的别名
+ * @attr {React.ReactNode} checkedChildren - 选中时的内容
+ * @attr {React.ReactNode} unCheckedChildren - 非选中时的内容
+ * @attr {boolean} disabled - 是否禁用，默认 false
+ * @attr {boolean} loading - 是否加载中，默认 false
+ * @attr {boolean} autoFocus - 是否自动获取焦点
+ * @attr {SwitchSize} size - 开关大小，可选值为 middle / small，默认 middle
+ * @attr {string} title - 原生 title 提示
+ * @attr {number} tabIndex - tabindex 属性
+ * @attr {string} id - 元素 id
+ * @attr {string} prefixCls - 样式类名前缀
+ * @attr {string} className - 自定义类名
+ * @attr {string} rootClassName - 根节点自定义类名
+ * @attr {React.CSSProperties} style - 自定义样式
+ * @attr {object} classNames - 语义化 className 配置，支持对象或函数
+ * @attr {object} styles - 语义化 style 配置，支持对象或函数
+ * @event {SwitchChangeEventHandler} onChange - 变化时的回调函数
+ * @event {SwitchClickEventHandler} onClick - 点击时的回调函数
+ */
 export interface SwitchProps {
   prefixCls?: string;
   size?: SwitchSize;

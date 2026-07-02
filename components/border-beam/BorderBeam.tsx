@@ -18,6 +18,18 @@ const getInset = (width: number | string) => {
   return isString(width) ? `calc(-1 * ${width})` : `-${width}px`;
 };
 
+/**
+ * @summary BorderBeam 边框流光 - 为容器边框提供持续流动的装饰性高亮效果
+ * @attr {string} prefixCls - 设置样式的伪类前缀
+ * @attr {string} className - 自定义类名
+ * @attr {React.CSSProperties} style - 自定义样式
+ * @attr {React.ReactNode} children - 装饰内容
+ * @attr {BorderBeamColor} color - 流光颜色配置，支持单色字符串或渐变停靠点数组
+ * @attr {number} duration - 流光完成一圈动画的时间，单位秒，默认 6
+ * @attr {number | string} lineWidth - 流光线宽，数字类型按像素处理，默认 1px
+ * @attr {number | string} outset - 流光层相对容器边缘的外扩距离，遇到裁剪容器时可设为 0
+ * @attr {number | string} size - 流光可见段的尺寸，数字类型按像素处理，默认 100
+ */
 export interface BorderBeamProps {
   prefixCls?: string;
   className?: string;

@@ -71,6 +71,37 @@ export type CheckboxSemanticType = {
 
 export type CheckboxSemanticAllType = GenerateSemantic<CheckboxSemanticType, CheckboxProps>;
 
+/**
+ * @summary Checkbox 多选框 - 收集用户的多项选择
+ * @attr {string} prefixCls - 设置样式的伪类前缀
+ * @attr {string} className - 容器类名
+ * @attr {string} rootClassName - 根节点类名
+ * @attr {boolean} defaultChecked - 初始是否选中，默认 false
+ * @attr {boolean} checked - 指定当前是否选中，默认 false
+ * @attr {React.CSSProperties} style - 容器样式
+ * @attr {boolean} disabled - 失效状态，默认 false
+ * @attr {string} title - 选项的 title
+ * @attr {any} value - 选项值
+ * @attr {number} tabIndex - tab 顺序
+ * @attr {string} name - input 的 name 属性
+ * @attr {React.ReactNode} children - 标签内容
+ * @attr {string} id - id 属性
+ * @attr {boolean} autoFocus - 是否自动聚焦
+ * @attr {string} type - input 类型
+ * @attr {boolean} skipGroup - 是否跳过 Group 上下文，默认 false
+ * @attr {boolean} required - 是否必填
+ * @attr {boolean} indeterminate - 设置 indeterminate 状态，只负责样式控制，默认 false
+ * @attr {CheckboxSemanticAllType['classNamesAndFn']} classNames - 自定义各语义化结构的 class
+ * @attr {CheckboxSemanticAllType['stylesAndFn']} styles - 自定义各语义化结构的行内 style
+ * @event {(e: CheckboxChangeEvent) => void} onChange - 变化时的回调函数
+ * @event {React.MouseEventHandler<HTMLElement>} onClick - 点击事件回调
+ * @event {React.MouseEventHandler<HTMLElement>} onMouseEnter - 鼠标移入事件回调
+ * @event {React.MouseEventHandler<HTMLElement>} onMouseLeave - 鼠标移出事件回调
+ * @event {React.KeyboardEventHandler<HTMLElement>} onKeyPress - 键盘按键事件回调
+ * @event {React.KeyboardEventHandler<HTMLElement>} onKeyDown - 键盘按下事件回调
+ * @event {React.FocusEventHandler<HTMLInputElement>} onFocus - 获得焦点时的回调
+ * @event {React.FocusEventHandler<HTMLInputElement>} onBlur - 失去焦点时的回调
+ */
 export interface CheckboxProps extends AbstractCheckboxProps<CheckboxChangeEvent> {
   indeterminate?: boolean;
   classNames?: CheckboxSemanticAllType['classNamesAndFn'];

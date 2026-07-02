@@ -42,6 +42,22 @@ export type SkeletonSemanticType = {
 
 export type SkeletonSemanticAllType = GenerateSemantic<SkeletonSemanticType, SkeletonProps>;
 
+/**
+ * @summary Skeleton 骨架屏 - 在需要等待加载内容的位置提供一个占位图形组合
+ * @attr {boolean} active - 是否展示动画效果，默认 false
+ * @attr {boolean} loading - 为 true 时显示占位图，反之直接展示子组件
+ * @attr {boolean | SkeletonAvatarProps} avatar - 是否显示头像占位图，默认 false
+ * @attr {boolean | SkeletonTitleProps} title - 是否显示标题占位图，默认 true
+ * @attr {boolean | SkeletonParagraphProps} paragraph - 是否显示段落占位图，默认 true
+ * @attr {boolean} round - 为 true 时段落和标题显示圆角，默认 false
+ * @attr {string} prefixCls - 样式类名前缀
+ * @attr {string} className - 自定义类名
+ * @attr {string} rootClassName - 根节点自定义类名
+ * @attr {React.CSSProperties} style - 自定义样式
+ * @attr {object} classNames - 语义化 className 配置，支持对象或函数
+ * @attr {object} styles - 语义化 style 配置，支持对象或函数
+ * @attr {React.ReactNode} children - 子组件
+ */
 export interface SkeletonProps {
   active?: boolean;
   loading?: boolean;

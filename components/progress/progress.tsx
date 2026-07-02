@@ -64,6 +64,35 @@ export type GapPlacement = 'top' | 'bottom' | 'start' | 'end';
 
 export type GapPosition = 'top' | 'bottom' | 'left' | 'right';
 
+/**
+ * @summary Progress 进度条 - 展示操作的当前进度
+ * @attr {string} prefixCls - 样式前缀
+ * @attr {string} className - 自定义类名
+ * @attr {string} rootClassName - 根节点类名
+ * @attr {ProgressSemanticAllType['classNamesAndFn']} classNames - 用于自定义组件内部各语义化结构的 class，支持对象或函数
+ * @attr {ProgressSemanticAllType['stylesAndFn']} styles - 用于自定义组件内部各语义化结构的行内 style，支持对象或函数
+ * @attr {ProgressType} type - 类型，可选 line / circle / dashboard，默认 line
+ * @attr {number} percent - 百分比，默认 0
+ * @attr {function} format - 内容的模板函数，参数为 percent 和 successPercent，默认 (percent) => percent + '%'
+ * @attr {'normal' | 'exception' | 'active' | 'success'} status - 状态，可选 success / exception / normal / active（仅限 line）
+ * @attr {boolean} showInfo - 是否显示进度数值或状态图标，默认 true
+ * @attr {number} strokeWidth - 进度条线的宽度
+ * @attr {'butt' | 'square' | 'round'} strokeLinecap - 进度条的样式，默认 round
+ * @attr {string | string[] | ProgressGradient} strokeColor - 进度条的色彩
+ * @attr {string} trailColor - 未完成的分段的颜色（已废弃，请使用 railColor）
+ * @attr {string} railColor - 未完成的分段的颜色
+ * @attr {number} width - 宽度（已废弃，请使用 size）
+ * @attr {SuccessProps} success - 成功进度条相关配置
+ * @attr {React.CSSProperties} style - 自定义样式
+ * @attr {number} gapDegree - 仪表盘进度条缺口角度，可取值 0 ~ 295
+ * @attr {GapPlacement} gapPlacement - 仪表盘进度条缺口位置，可选 top / bottom / start / end
+ * @attr {GapPosition} gapPosition - 仪表盘进度条缺口位置（已废弃，请使用 gapPlacement）
+ * @attr {number | [number | string, number] | ProgressSize | { width?: number; height?: number }} size - 进度条的尺寸，默认 medium
+ * @attr {number | { count: number; gap: number }} steps - 进度条总共步数
+ * @attr {PercentPositionType} percentPosition - 进度数值位置，默认 { align: 'end', type: 'outer' }
+ * @attr {React.ReactNode} children - 子元素
+ * @attr {(step: number) => number} rounding - 用于四舍五入数值的函数
+ */
 export interface ProgressProps extends ProgressAriaProps {
   prefixCls?: string;
   className?: string;

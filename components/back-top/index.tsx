@@ -14,6 +14,17 @@ import { ConfigContext } from '../config-provider';
 import useCSSVarCls from '../config-provider/hooks/useCSSVarCls';
 import useStyle from './style';
 
+/**
+ * @summary BackTop 返回顶部 - 返回页面顶部的操作按钮（已废弃，请使用 FloatButton.BackTop）
+ * @attr {number} visibilityHeight - 滚动高度达到此参数值才出现 BackTop，默认 400
+ * @attr {() => HTMLElement | Window | Document} target - 设置需要监听其滚动事件的元素，值为一个返回对应 DOM 元素的函数
+ * @attr {string} prefixCls - 设置样式的伪类前缀
+ * @attr {string} className - 自定义类名
+ * @attr {string} rootClassName - 自定义根元素的类名
+ * @attr {React.CSSProperties} style - 自定义样式
+ * @attr {number} duration - 回到顶部滚动时间，默认 450
+ * @event {React.MouseEventHandler<HTMLElement>} onClick - 点击按钮时触发
+ */
 export interface BackTopProps {
   visibilityHeight?: number;
   onClick?: React.MouseEventHandler<HTMLElement>;

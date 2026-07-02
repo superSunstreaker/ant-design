@@ -53,6 +53,35 @@ export type CardSemanticType = {
 
 export type CardSemanticAllType = GenerateSemantic<CardSemanticType, CardProps>;
 
+/**
+ * @summary Card 卡片 - 通用卡片容器
+ * @attr {string} prefixCls - 设置样式的伪类前缀
+ * @attr {React.ReactNode} title - 卡片标题
+ * @attr {React.ReactNode} extra - 卡片右上角的操作区域
+ * @attr {boolean} bordered - 是否有边框（已废弃，请使用 variant），默认 true
+ * @attr {React.CSSProperties} headStyle - 卡片头部样式（已废弃，请使用 styles.header）
+ * @attr {React.CSSProperties} bodyStyle - 卡片内容区域样式（已废弃，请使用 styles.body）
+ * @attr {React.CSSProperties} style - 自定义样式
+ * @attr {boolean} loading - 当卡片内容还在加载中时，可以用 loading 展示一个占位，默认 false
+ * @attr {boolean} hoverable - 鼠标移过时可浮起，默认 false
+ * @attr {React.ReactNode} children - 子元素
+ * @attr {string} id - 元素 id
+ * @attr {string} className - 自定义类名
+ * @attr {string} rootClassName - 自定义根元素的类名
+ * @attr {CardSize} size - card 的尺寸，可选 medium / small，默认 medium
+ * @attr {CardType} type - 卡片类型，可设置为 inner 或不设置
+ * @attr {React.ReactNode} cover - 卡片封面
+ * @attr {React.ReactNode[]} actions - 卡片操作组，位置在卡片底部
+ * @attr {CardTabListType[]} tabList - 页签标题列表
+ * @attr {TabBarExtraContent} tabBarExtraContent - tab bar 上额外的元素
+ * @attr {string} activeTabKey - 当前激活页签的 key
+ * @attr {string} defaultActiveTabKey - 初始化选中页签的 key，如果没有设置 activeTabKey
+ * @attr {TabsProps} tabProps - Tabs 组件属性
+ * @attr {CardSemanticAllType['classNamesAndFn']} classNames - 自定义组件内部各语义化结构的类名
+ * @attr {CardSemanticAllType['stylesAndFn']} styles - 自定义组件内部各语义化结构的内联样式
+ * @attr {'borderless' | 'outlined'} variant - 形态变体，默认 outlined
+ * @event {(key: string) => void} onTabChange - 页签切换的回调
+ */
 export interface CardProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
   prefixCls?: string;
   title?: React.ReactNode;

@@ -30,6 +30,27 @@ export type BadgeSemanticType = {
 
 export type BadgeSemanticAllType = GenerateSemantic<BadgeSemanticType, BadgeProps>;
 
+/**
+ * @summary Badge 徽标数 - 图标右上角的圆形徽标数字
+ * @attr {React.ReactNode} count - 展示的数字，大于 overflowCount 时显示为 `${overflowCount}+`，为 0 时隐藏
+ * @attr {boolean} showZero - 当数值为 0 时，是否展示 Badge，默认 false
+ * @attr {number} overflowCount - 展示封顶的数字值，默认 99
+ * @attr {boolean} dot - 不展示数字，只有一个小红点，默认 false
+ * @attr {React.CSSProperties} style - 自定义样式
+ * @attr {string} prefixCls - 设置样式的伪类前缀
+ * @attr {string} scrollNumberPrefixCls - 设置滚动数字的伪类前缀
+ * @attr {string} className - 自定义类名
+ * @attr {string} rootClassName - 自定义根元素的类名
+ * @attr {PresetStatusColorType} status - 设置 Badge 为状态点，可选 success / processing / default / error / warning
+ * @attr {LiteralUnion<PresetColorKey>} color - 自定义小圆点的颜色
+ * @attr {React.ReactNode} text - 在设置了 status 的前提下有效，设置状态点的文本
+ * @attr {Exclude<SizeType, 'large'> | 'default'} size - 在设置了 count 的前提下有效，设置小圆点的大小，可选 medium / small（default 已废弃，请使用 medium）
+ * @attr {[number | string, number | string]} offset - 设置状态点的位置偏移
+ * @attr {string | null | false} title - 设置鼠标放在状态点上时显示的文字。设置为 null 或 false 时移除原生 tooltip
+ * @attr {React.ReactNode} children - 子元素
+ * @attr {BadgeSemanticAllType['classNamesAndFn']} classNames - 自定义组件内部各语义化结构的类名
+ * @attr {BadgeSemanticAllType['stylesAndFn']} styles - 自定义组件内部各语义化结构的内联样式
+ */
 export interface BadgeProps extends Omit<React.HTMLAttributes<HTMLSpanElement>, 'title'> {
   /** Number to show in badge */
   count?: React.ReactNode;

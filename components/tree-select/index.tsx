@@ -117,6 +117,31 @@ interface BaseTreeSelectProps<ValueType = any, OptionType extends DataNode = Dat
   variant?: Variant;
 }
 
+/**
+ * @summary TreeSelect 树选择 - 树型选择控件
+ * @attr {SizeType} size - 选择框大小，可选值为 large / medium / small
+ * @attr {boolean} disabled - 是否禁用，默认 false
+ * @attr {InputStatus} status - 设置校验状态，可选值为 error / warning
+ * @attr {Variant} variant - 形态变体，可选值为 outlined / borderless / filled / underlined，默认 outlined
+ * @attr {object} classNames - 用于自定义组件内部各语义化结构的 class，支持对象或函数
+ * @attr {object} styles - 用于自定义组件内部各语义化结构的行内 style，支持对象或函数
+ * @attr {React.ReactNode} suffixIcon - 自定义的选择框后缀图标
+ * @attr {SelectCommonPlacement} placement - 选择框弹出的位置，可选值为 bottomLeft / bottomRight / topLeft / topRight
+ * @attr {string} popupClassName - 下拉菜单的 className 属性，已废弃，请使用 classNames.popup.root 替代
+ * @attr {string} dropdownClassName - 下拉菜单的 className 属性，已废弃，请使用 classNames.popup.root 替代
+ * @attr {(menu: React.ReactElement) => React.ReactElement} dropdownRender - 自定义下拉框内容，已废弃，请使用 popupRender 替换
+ * @attr {(menu: React.ReactElement) => React.ReactElement} popupRender - 自定义下拉框内容
+ * @attr {React.CSSProperties} dropdownStyle - 下拉菜单的样式，已废弃，请使用 styles.popup.root 替换
+ * @attr {(visible: boolean) => void} onDropdownVisibleChange - 展开下拉菜单的回调，已废弃，请使用 onOpenChange 替换
+ * @attr {(open: boolean) => void} onOpenChange - 展开下拉菜单的回调
+ * @attr {boolean} bordered - 是否带边框，已废弃，请使用 variant 替代
+ * @attr {TreeProps['showLine']} treeLine - 是否展示线条样式
+ * @attr {SwitcherIcon | RcTreeSelectProps['switcherIcon']} switcherIcon - 自定义树节点的展开/折叠图标
+ * @attr {string} rootClassName - 根节点自定义类名
+ * @attr {boolean | number} dropdownMatchSelectWidth - 下拉菜单和选择器是否同宽，已废弃，请使用 popupMatchSelectWidth 替代
+ * @attr {boolean | number} popupMatchSelectWidth - 下拉菜单和选择器同宽，默认 true
+ * @attr {boolean} showArrow - 是否显示箭头图标，已废弃，请使用 suffixIcon={null} 替代
+ */
 export interface TreeSelectProps<ValueType = any, OptionType extends DataNode = DataNode>
   extends BaseTreeSelectProps<ValueType, OptionType> {
   classNames?: TreeSelectSemanticAllType['classNamesAndFn'];

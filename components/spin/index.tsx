@@ -45,6 +45,25 @@ export type SpinSemanticType = {
 
 export type SpinSemanticAllType = GenerateSemantic<SpinSemanticType, SpinProps>;
 
+/**
+ * @summary Spin 加载中 - 用于页面和区块的加载中状态
+ * @attr {boolean} spinning - 是否为加载中状态，默认 true
+ * @attr {SizeType | 'default'} size - 组件大小，可选值为 small / middle / large，默认 middle
+ * @attr {React.ReactNode} tip - 自定义描述文案，已废弃，请使用 description
+ * @attr {React.ReactNode} description - 自定义描述文案
+ * @attr {number} delay - 延迟显示加载效果的时间（毫秒，防止闪烁）
+ * @attr {string} wrapperClassName - 包装器的类属性，已废弃，请使用 classNames.root
+ * @attr {SpinIndicator} indicator - 加载指示符
+ * @attr {boolean} fullscreen - 显示带有 Spin 组件的背景，默认 false
+ * @attr {number | 'auto'} percent - 展示进度，设为 'auto' 时会预估一个永不停止的进度
+ * @attr {React.ReactNode} children - 子元素
+ * @attr {string} prefixCls - 样式类名前缀
+ * @attr {string} className - 自定义类名
+ * @attr {string} rootClassName - 根节点自定义类名
+ * @attr {React.CSSProperties} style - 自定义样式
+ * @attr {object} classNames - 语义化 className 配置，支持对象或函数
+ * @attr {object} styles - 语义化 style 配置，支持对象或函数
+ */
 export interface SpinProps {
   prefixCls?: string;
   className?: string;

@@ -41,6 +41,21 @@ export type MasonrySemanticType = {
 
 export type MasonrySemanticAllType = GenerateSemantic<MasonrySemanticType, MasonryProps>;
 
+/**
+ * @summary Masonry 瀑布流 - 瀑布流布局组件，用于展示不同高度的内容
+ * @attr {string} prefixCls - 设置样式的 className 前缀
+ * @attr {string} className - 自定义容器类名
+ * @attr {string} rootClassName - 设置根节点的 className
+ * @attr {CSSProperties} style - 自定义容器样式
+ * @attr {MasonrySemanticAllType['classNamesAndFn']} classNames - 用于自定义组件内部各语义化结构的 class，支持对象或函数
+ * @attr {MasonrySemanticAllType['stylesAndFn']} styles - 用于自定义组件内部各语义化结构的行内 style，支持对象或函数
+ * @attr {RowProps['gutter']} gutter - 间距，可以是固定值、响应式配置或水平垂直间距配置，默认 0
+ * @attr {MasonryItemType<ItemDataType>[]} items - 瀑布流项
+ * @attr {(itemInfo: MasonryItemType<ItemDataType> & { index: number }) => React.ReactNode} itemRender - 自定义项渲染
+ * @attr {number | Partial<Record<Breakpoint, number>>} columns - 列数，可以是固定值或响应式配置，默认 3
+ * @attr {boolean} fresh - 是否持续监听子项尺寸变化，默认 false
+ * @event {function} onLayoutChange - 当 item 布局顺序变化时触发，返回排序信息
+ */
 export interface MasonryProps<ItemDataType = any> {
   // Style
   prefixCls?: string;

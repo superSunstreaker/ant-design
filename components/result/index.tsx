@@ -55,6 +55,21 @@ export type ResultSemanticType = {
 
 export type ResultSemanticAllType = GenerateSemantic<ResultSemanticType, ResultProps>;
 
+/**
+ * @summary Result 结果 - 用于反馈一系列操作任务的处理结果
+ * @attr {React.ReactNode} icon - 自定义 icon
+ * @attr {ResultStatusType} status - 结果的状态，决定图标和颜色，可选 success / error / info / warning / 404 / 403 / 500，默认 info
+ * @attr {React.ReactNode} title - title 文字
+ * @attr {React.ReactNode} subTitle - subTitle 文字
+ * @attr {React.ReactNode} extra - 操作区
+ * @attr {string} prefixCls - 样式前缀
+ * @attr {string} className - 自定义类名
+ * @attr {string} rootClassName - 根节点类名
+ * @attr {React.CSSProperties} style - 自定义样式
+ * @attr {React.ReactNode} children - 子元素
+ * @attr {ResultSemanticAllType['classNamesAndFn']} classNames - 自定义组件内部各语义化结构的类名，支持对象或函数
+ * @attr {ResultSemanticAllType['stylesAndFn']} styles - 自定义组件内部各语义化结构的内联样式，支持对象或函数
+ */
 export interface ResultProps extends HTMLAriaDataAttributes {
   icon?: React.ReactNode;
   status?: ResultStatusType;

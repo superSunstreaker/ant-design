@@ -17,6 +17,28 @@ export type SplitterSemanticType = {
 
 export type SplitterSemanticAllType = GenerateSemantic<SplitterSemanticType, SplitterProps>;
 
+/**
+ * @summary Splitter 分隔面板 - 自由切分指定区域，可水平或垂直分隔
+ * @attr {Orientation} orientation - 布局方向，可选值为 horizontal / vertical，默认 horizontal
+ * @attr {boolean} vertical - 是否垂直，与 orientation 同时存在时以 orientation 优先，默认 false
+ * @attr {Orientation} layout - 布局方向，已废弃，请使用 orientation，默认 horizontal
+ * @attr {boolean} lazy - 是否延迟渲染模式，默认 false
+ * @attr {boolean} destroyOnHidden - 折叠时（size 为 0）销毁面板内容，默认 false
+ * @attr {React.ReactNode} draggerIcon - 拖拽图标
+ * @attr {{ motion?: boolean; icon?: { start?: ReactNode; end?: ReactNode } }} collapsible - 折叠配置，motion 是否开启动画，icon 自定义折叠图标
+ * @attr {{ start?: ReactNode; end?: ReactNode }} collapsibleIcon - 折叠图标，已废弃，请使用 collapsible.icon
+ * @attr {string} prefixCls - 样式类名前缀
+ * @attr {string} className - 自定义类名
+ * @attr {string} rootClassName - 根节点自定义类名
+ * @attr {React.CSSProperties} style - 自定义样式
+ * @attr {object} classNames - 语义化 className 配置，支持对象或函数
+ * @attr {object} styles - 语义化 style 配置，支持对象或函数
+ * @event {(index: number) => void} onDraggerDoubleClick - 双击拖拽条回调
+ * @event {(sizes: number[]) => void} onResizeStart - 开始拖拽之前回调
+ * @event {(sizes: number[]) => void} onResize - 面板大小变化回调
+ * @event {(sizes: number[]) => void} onResizeEnd - 拖拽结束回调
+ * @event {(collapsed: boolean[], sizes: number[]) => void} onCollapse - 展开-收起时回调
+ */
 export interface SplitterProps {
   prefixCls?: string;
   className?: string;

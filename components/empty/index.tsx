@@ -34,6 +34,19 @@ export type EmptySemanticType = {
 
 export type EmptySemanticAllType = GenerateSemantic<EmptySemanticType, EmptyProps>;
 
+/**
+ * @summary Empty 空状态 - 空状态时的展示占位图，用于显式的用户提示
+ * @attr {string} prefixCls - 设置样式的伪类前缀
+ * @attr {string} className - 容器类名
+ * @attr {string} rootClassName - 根节点类名
+ * @attr {React.CSSProperties} style - 容器样式
+ * @attr {React.CSSProperties} imageStyle - 已废弃，请使用 styles.image 替代
+ * @attr {React.ReactNode} image - 设置显示图片，为 string 时表示自定义图片地址，默认 Empty.PRESENTED_IMAGE_DEFAULT
+ * @attr {React.ReactNode} description - 自定义描述内容
+ * @attr {React.ReactNode} children - 子元素，显示在底部
+ * @attr {EmptySemanticAllType['classNamesAndFn']} classNames - 自定义组件内部各语义化结构的 class
+ * @attr {EmptySemanticAllType['stylesAndFn']} styles - 自定义组件内部各语义化结构的行内 style
+ */
 export interface EmptyProps {
   prefixCls?: string;
   className?: string;

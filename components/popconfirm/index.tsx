@@ -27,6 +27,25 @@ export type PopconfirmSemanticType = {
 
 export type PopconfirmSemanticAllType = GenerateSemantic<PopconfirmSemanticType, PopconfirmProps>;
 
+/**
+ * @summary Popconfirm 气泡确认框 - 点击元素，弹出气泡式的确认框
+ * @attr {React.ReactNode | RenderFunction} title - 确认框标题
+ * @attr {React.ReactNode | RenderFunction} description - 确认内容的详细描述
+ * @attr {boolean} disabled - 阻止点击 Popconfirm 子元素时弹出确认框，默认 false
+ * @attr {React.ReactNode} okText - 确认按钮文字，默认 确定
+ * @attr {LegacyButtonType} okType - 确认按钮类型，默认 primary
+ * @attr {React.ReactNode} cancelText - 取消按钮文字，默认 取消
+ * @attr {ButtonProps} okButtonProps - ok 按钮 props
+ * @attr {ButtonProps} cancelButtonProps - cancel 按钮 props
+ * @attr {boolean} showCancel - 是否显示取消按钮，默认 true
+ * @attr {React.ReactNode} icon - 自定义弹出气泡 Icon 图标，默认 ExclamationCircleFilled
+ * @attr {PopconfirmSemanticAllType['classNamesAndFn']} classNames - 用于自定义组件内部各语义化结构的 class，支持对象或函数
+ * @attr {PopconfirmSemanticAllType['stylesAndFn']} styles - 用于自定义组件内部各语义化结构的行内 style，支持对象或函数
+ * @event {React.MouseEvent<HTMLElement>} onConfirm - 点击确认的回调
+ * @event {React.MouseEvent<HTMLElement>} onCancel - 点击取消的回调
+ * @event {(open: boolean) => void} onOpenChange - 显示隐藏的回调
+ * @event {React.MouseEvent<HTMLElement>} onPopupClick - 弹出气泡点击事件
+ */
 export interface PopconfirmProps extends AbstractTooltipProps {
   title: React.ReactNode | RenderFunction;
   description?: React.ReactNode | RenderFunction;

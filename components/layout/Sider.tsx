@@ -50,6 +50,26 @@ export type SiderSemanticType = {
 
 export type SiderSemanticAllType = GenerateSemantic<SiderSemanticType, SiderProps>;
 
+/**
+ * @summary Layout.Sider 侧边栏 - 布局中的侧边栏，自带默认样式及基本功能
+ * @attr {string} prefixCls - 设置样式的 className 前缀
+ * @attr {boolean} collapsible - 是否可收起，默认 false
+ * @attr {boolean} collapsed - 当前收起状态
+ * @attr {boolean} defaultCollapsed - 是否默认收起，默认 false
+ * @attr {boolean} reverseArrow - 翻转折叠提示箭头的方向，当 Sider 在右边时可以使用，默认 false
+ * @attr {React.CSSProperties} zeroWidthTriggerStyle - 指定当 collapsedWidth 为 0 时出现的特殊 trigger 的样式
+ * @attr {React.ReactNode} trigger - 自定义 trigger，设置为 null 时隐藏 trigger
+ * @attr {number | string} width - 宽度，默认 200
+ * @attr {number | string} collapsedWidth - 收缩宽度，设置为 0 会出现特殊 trigger，默认 80
+ * @attr {Breakpoint} breakpoint - 触发响应式布局的断点，可选值为 xs / sm / md / lg / xl / xxl / xxxl
+ * @attr {SiderTheme} theme - 主题颜色，可选值为 light / dark，默认 dark
+ * @attr {SiderSemanticAllType['classNamesAndFn']} classNames - 用于自定义 Sider 组件内部各语义化结构的 class，支持对象或函数
+ * @attr {SiderSemanticAllType['stylesAndFn']} styles - 用于自定义 Sider 组件内部各语义化结构的行内 style，支持对象或函数
+ * @attr {React.HTMLAttributes<HTMLDivElement>} className - 自定义容器类名
+ * @attr {React.CSSProperties} style - 自定义容器样式
+ * @event {function} onCollapse - 展开-收起时的回调函数，有点击 trigger 以及响应式反馈两种方式可以触发
+ * @event {function} onBreakpoint - 触发响应式布局断点时的回调
+ */
 export interface SiderProps extends React.HTMLAttributes<HTMLDivElement> {
   prefixCls?: string;
   collapsible?: boolean;

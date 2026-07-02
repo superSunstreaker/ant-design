@@ -103,6 +103,31 @@ export type TooltipSemanticType = {
 
 export type TooltipSemanticAllType = GenerateSemantic<TooltipSemanticType, TooltipProps>;
 
+/**
+ * @summary Tooltip 文字提示 - 简单的文字提示气泡框
+ * @attr {React.CSSProperties} style - 自定义样式
+ * @attr {string} className - 自定义类名
+ * @attr {string} rootClassName - 根节点自定义类名
+ * @attr {LiteralUnion<PresetColorType>} color - 设置背景颜色，使用该属性后内部文字颜色将自适应
+ * @attr {TooltipPlacement} placement - 气泡框位置，可选值为 top / left / right / bottom / topLeft / topRight / bottomLeft / bottomRight / leftTop / leftBottom / rightTop / rightBottom，默认 top
+ * @attr {Placements} builtinPlacements - 自定义位置配置
+ * @attr {string} openClassName - 气泡框打开时给子元素添加的类名
+ * @attr {boolean | { pointAtCenter?: boolean }} arrow - 是否显示箭头，包含是否指向元素中心的配置，默认 true
+ * @attr {boolean | AdjustOverflow} autoAdjustOverflow - 气泡被遮挡时自动调整位置，默认 true
+ * @attr {(triggerNode: HTMLElement) => HTMLElement} getPopupContainer - 浮层渲染父节点，默认渲染到 body 上
+ * @attr {React.ReactNode} children - 子元素
+ * @attr {boolean} destroyOnHidden - 关闭时是否销毁 Tooltip，默认 false
+ * @attr {boolean | { keepParent?: boolean }} destroyTooltipOnHide - 已废弃，请使用 destroyOnHidden 替代
+ * @attr {React.CSSProperties} overlayStyle - 已废弃，请使用 styles.root 替代
+ * @attr {React.CSSProperties} overlayInnerStyle - 已废弃，请使用 styles.container 替代
+ * @attr {string} overlayClassName - 已废弃，请使用 classNames.root 替代
+ * @attr {React.ReactNode | RenderFunction} title - 提示文字
+ * @attr {React.ReactNode | RenderFunction} overlay - 卡片内容
+ * @attr {object} classNames - 语义化结构 class，支持对象或函数
+ * @attr {object} styles - 语义化结构 style，支持对象或函数
+ * @event {(open: boolean) => void} onOpenChange - 显示隐藏的回调
+ * @event {(open: boolean) => void} afterOpenChange - 显示隐藏动画结束后的回调
+ */
 export interface AbstractTooltipProps extends LegacyTooltipProps {
   style?: React.CSSProperties;
   className?: string;

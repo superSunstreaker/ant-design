@@ -40,6 +40,28 @@ export interface StatisticRef {
   nativeElement: HTMLDivElement;
 }
 
+/**
+ * @summary Statistic 统计数值 - 展示统计数值
+ * @attr {valueType} value - 数值内容
+ * @attr {React.ReactNode} title - 数值的标题
+ * @attr {React.ReactNode} prefix - 设置数值的前缀
+ * @attr {React.ReactNode} suffix - 设置数值的后缀
+ * @attr {(value) => ReactNode} formatter - 自定义数值展示
+ * @attr {number} precision - 数值精度
+ * @attr {string} decimalSeparator - 设置小数点，默认 .
+ * @attr {string} groupSeparator - 设置千分位标识符，默认 ,
+ * @attr {boolean} loading - 数值是否加载中，默认 false
+ * @attr {(node: React.ReactNode) => React.ReactNode} valueRender - 自定义渲染数值节点
+ * @attr {React.CSSProperties} valueStyle - 设置数值区域的样式，已废弃，请使用 styles.content
+ * @attr {string} prefixCls - 样式类名前缀
+ * @attr {string} className - 自定义类名
+ * @attr {string} rootClassName - 根节点自定义类名
+ * @attr {React.CSSProperties} style - 自定义样式
+ * @attr {object} classNames - 语义化 className 配置，支持对象或函数
+ * @attr {object} styles - 语义化 style 配置，支持对象或函数
+ * @event {React.MouseEventHandler<HTMLDivElement>} onMouseEnter - 鼠标移入时触发
+ * @event {React.MouseEventHandler<HTMLDivElement>} onMouseLeave - 鼠标移出时触发
+ */
 interface StatisticReactProps extends FormatConfig {
   prefixCls?: string;
   className?: string;

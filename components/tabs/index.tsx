@@ -68,6 +68,41 @@ export interface TabsRef {
   nativeElement: React.ComponentRef<typeof RcTabs> | null;
 }
 
+/**
+ * @summary Tabs 标签页 - 选项卡切换组件，提供平级的区域将大块内容进行收纳和展现
+ * @attr {TabsType} type - 页签的基本样式，可选值为 line / card / editable-card，默认 line
+ * @attr {SizeType} size - 大小，可选值为 large / middle / small，默认 middle
+ * @attr {boolean} hideAdd - 是否隐藏加号图标，在 type="editable-card" 时有效，默认 false
+ * @attr {boolean} centered - 标签是否居中展示，默认 false
+ * @attr {TabPlacement} tabPlacement - 页签位置，可选值为 top / end / bottom / start，默认 top
+ * @attr {TabPosition} tabPosition - 页签位置，已废弃，请使用 tabPlacement
+ * @attr {string} activeKey - 当前激活 tab 面板的 key
+ * @attr {string} defaultActiveKey - 初始化选中面板的 key，默认为第一个面板的 key
+ * @attr {(Tab & CompatibilityProps)[]} items - 配置选项卡内容，默认 []
+ * @attr {boolean | object} animated - 是否使用动画切换 Tabs，默认 { inkBar: true, tabPane: false }
+ * @attr {Indicator} indicator - 自定义指示条的长度和对齐方式
+ * @attr {GetIndicatorSize} indicatorSize - 自定义指示条长度，已废弃，请使用 indicator.size
+ * @attr {MoreProps} more - 自定义折叠菜单属性
+ * @attr {React.ReactNode} addIcon - 自定义添加按钮，设置 type="editable-card" 时有效
+ * @attr {React.ReactNode} removeIcon - 自定义删除按钮，设置 type="editable-card" 时有效
+ * @attr {React.ReactNode} moreIcon - 自定义折叠菜单图标
+ * @attr {React.ReactNode} tabBarExtraContent - tab bar 上额外的元素
+ * @attr {number} tabBarGutter - tabs 之间的间隙
+ * @attr {React.CSSProperties} tabBarStyle - tab bar 的样式对象
+ * @attr {function} renderTabBar - 替换 TabBar，用于二次封装标签头
+ * @attr {boolean} destroyOnHidden - 被隐藏时是否销毁 DOM 结构，默认 false
+ * @attr {boolean} destroyInactiveTabPane - 被隐藏时是否销毁 DOM 结构，已废弃，请使用 destroyOnHidden
+ * @attr {string} popupClassName - 更多菜单的 className，已废弃，请使用 classNames.popup
+ * @attr {React.ReactNode} children - 子元素
+ * @attr {string} className - 自定义类名
+ * @attr {string} rootClassName - 根节点自定义类名
+ * @attr {object} classNames - 语义化 className 配置，支持对象或函数
+ * @attr {object} styles - 语义化 style 配置，支持对象或函数
+ * @event {(activeKey: string) => void} onChange - 切换面板的回调
+ * @event {(e, action: 'add' | 'remove') => void} onEdit - 新增和删除页签的回调，在 type="editable-card" 时有效
+ * @event {(key: string, event: MouseEvent) => void} onTabClick - tab 被点击的回调
+ * @event {({ direction }) => void} onTabScroll - tab 滚动时触发
+ */
 export interface BaseTabsProps {
   type?: TabsType;
   size?: SizeType;

@@ -37,6 +37,41 @@ export interface DrawerResizableConfig {
 }
 
 // Drawer diff props: 'open' | 'motion' | 'maskMotion' | 'wrapperClassName'
+/**
+ * @summary Drawer 抽屉 - 屏幕边缘滑出的浮层面板，从父窗体边缘滑入，覆盖住部分父窗体内容
+ * @attr {sizeType | number | string} size - 预设抽屉宽度（或高度），default 378px 和 large 736px，或自定义数字，默认 default
+ * @attr {boolean | DrawerResizableConfig} resizable - 是否启用拖拽改变尺寸
+ * @attr {boolean} open - Drawer 是否可见，默认 false
+ * @attr {(open: boolean) => void} afterOpenChange - 切换抽屉时动画结束后的回调
+ * @attr {boolean} destroyOnClose - 已废弃，请使用 destroyOnHidden 替代
+ * @attr {boolean} destroyOnHidden - 关闭时销毁 Drawer 里的子元素，默认 false
+ * @attr {boolean} maskClosable - 已废弃，请使用 mask.closable 替代
+ * @attr {MaskType} mask - 遮罩效果，默认 true
+ * @attr {FocusableConfig} focusable - 抽屉内焦点管理的配置
+ * @attr {React.ReactNode} title - 标题
+ * @attr {React.ReactNode} extra - 抽屉右上角的操作区域
+ * @attr {React.ReactNode} footer - 抽屉的页脚
+ * @attr {boolean | { closeIcon?: React.ReactNode; disabled?: boolean; placement?: 'start' | 'end' }} closable - 是否显示关闭按钮，默认 true
+ * @attr {boolean} loading - 显示骨架屏，默认 false
+ * @attr {boolean} forceRender - 预渲染 Drawer 内元素，默认 false
+ * @attr {boolean} keyboard - 是否支持键盘 esc 关闭，默认 true
+ * @attr {boolean} autoFocus - 是否自动聚焦
+ * @attr {Placement} placement - 抽屉的方向，可选值为 top / right / bottom / left，默认 right
+ * @attr {boolean | { distance: string | number }} push - 用于设置多层 Drawer 的推动行为，默认 { distance: 180 }
+ * @attr {number} maxSize - 可拖拽的最大尺寸
+ * @attr {number} zIndex - 设置 Drawer 的 z-index，默认 1000
+ * @attr {HTMLElement | (() => HTMLElement) | string | false} getContainer - 指定 Drawer 挂载的节点，默认 body
+ * @attr {React.CSSProperties} rootStyle - 可用于设置 Drawer 最外层容器的样式
+ * @attr {React.CSSProperties} style - Drawer 面板的样式
+ * @attr {string} className - Drawer 容器外层 className 设置
+ * @attr {string} rootClassName - 根节点类名
+ * @attr {Record<string, string>} classNames - 自定义 Drawer 组件内部各语义化结构的 class
+ * @attr {Record<string, React.CSSProperties>} styles - 自定义 Drawer 组件内部各语义化结构的行内 style
+ * @attr {string} prefixCls - 设置样式的伪类前缀
+ * @attr {React.Ref<HTMLDivElement>} panelRef - 面板 ref
+ * @attr {(node: ReactNode) => ReactNode} drawerRender - 自定义渲染抽屉
+ * @event {(e: React.MouseEvent | React.KeyboardEvent) => void} onClose - 点击遮罩层或左上角叉或取消按钮的回调
+ */
 export interface DrawerProps
   extends Omit<
       RcDrawerProps,

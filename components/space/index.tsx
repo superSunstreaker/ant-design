@@ -37,6 +37,23 @@ export type SpaceSemanticType = {
 
 export type SpaceSemanticAllType = GenerateSemantic<SpaceSemanticType, SpaceProps>;
 
+/**
+ * @summary Space 间距 - 设置组件之间的间距
+ * @attr {SpaceSize | [SpaceSize, SpaceSize]} size - 间距大小，可选值为 small / middle / large 或数字，默认 small
+ * @attr {'start' | 'end' | 'center' | 'baseline'} align - 对齐方式
+ * @attr {Orientation} orientation - 间距方向，可选值为 vertical / horizontal，默认 horizontal
+ * @attr {boolean} vertical - 是否垂直，与 orientation 同时配置时以 orientation 优先，默认 false
+ * @attr {Orientation} direction - 间距方向，已废弃，请使用 orientation
+ * @attr {React.ReactNode} separator - 设置分隔符
+ * @attr {React.ReactNode} split - 设置分隔符，已废弃，请使用 separator
+ * @attr {boolean} wrap - 是否自动换行，仅在 horizontal 时有效，默认 false
+ * @attr {string} prefixCls - 样式类名前缀
+ * @attr {string} className - 自定义类名
+ * @attr {string} rootClassName - 根节点自定义类名
+ * @attr {React.CSSProperties} style - 自定义样式
+ * @attr {object} classNames - 语义化 className 配置，支持对象或函数
+ * @attr {object} styles - 语义化 style 配置，支持对象或函数
+ */
 export interface SpaceProps extends React.HTMLAttributes<HTMLDivElement> {
   prefixCls?: string;
   className?: string;

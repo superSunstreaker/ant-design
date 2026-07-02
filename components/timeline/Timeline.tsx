@@ -64,6 +64,24 @@ export type TimelineSemanticType = {
 
 export type TimelineSemanticAllType = GenerateSemantic<TimelineSemanticType, TimelineProps>;
 
+/**
+ * @summary Timeline 时间轴 - 垂直展示的时间流信息
+ * @attr {string} prefixCls - 样式类名前缀
+ * @attr {string} className - 自定义类名
+ * @attr {React.CSSProperties} style - 自定义样式
+ * @attr {object} classNames - 用于自定义组件内部各语义化结构的 class，支持对象或函数
+ * @attr {object} styles - 用于自定义组件内部各语义化结构的行内 style，支持对象或函数
+ * @attr {string} rootClassName - 根节点自定义类名
+ * @attr {'filled' | 'outlined'} variant - 设置样式变体，默认 outlined
+ * @attr {TimelineMode} mode - 通过设置 mode 改变时间轴和内容的相对位置，可选值为 start / alternate / end，默认 start
+ * @attr {'horizontal' | 'vertical'} orientation - 设置时间轴的方向，默认 vertical
+ * @attr {string | number} titleSpan - 设置标题占比空间，为到 dot 中心点距离
+ * @attr {TimelineItemType[]} items - 选项配置
+ * @attr {React.ReactNode} children - 子节点，已废弃，请使用 items 替代
+ * @attr {React.ReactNode} pending - 指定最后一个幽灵节点是否存在或内容，已废弃，请使用 item.loading 代替
+ * @attr {React.ReactNode} pendingDot - 当最后一个幽灵节点存在时指定其时间图点，已废弃，请使用 item.icon 代替
+ * @attr {boolean} reverse - 节点排序，默认 false
+ */
 export interface TimelineProps {
   // Style
   prefixCls?: string;

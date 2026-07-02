@@ -44,6 +44,27 @@ export type FloatButtonSemanticAllType = GenerateSemantic<
   FloatButtonProps
 >;
 
+/**
+ * @summary FloatButton 悬浮按钮 - 悬浮于页面上方的按钮，用于网站上的全局功能
+ * @attr {string} prefixCls - 设置样式的 className 前缀
+ * @attr {string} className - 自定义容器类名
+ * @attr {string} rootClassName - 设置根节点的 className
+ * @attr {React.CSSProperties} style - 自定义容器样式
+ * @attr {FloatButtonSemanticAllType['classNamesAndFn']} classNames - 用于自定义组件内部各语义化结构的 class，支持对象或函数
+ * @attr {FloatButtonSemanticAllType['stylesAndFn']} styles - 用于自定义组件内部各语义化结构的行内 style，支持对象或函数
+ * @attr {React.ReactNode} icon - 自定义图标
+ * @attr {React.ReactNode} description - 已废弃，请使用 content 代替
+ * @attr {React.ReactNode} content - 文字及其它内容
+ * @attr {FloatButtonType} type - 设置按钮类型，可选值为 default / primary，默认 default
+ * @attr {FloatButtonShape} shape - 设置按钮形状，可选值为 circle / square，默认 circle
+ * @attr {React.ReactNode | TooltipProps} tooltip - 气泡卡片的内容
+ * @attr {string} href - 点击跳转的地址，指定此属性 button 的行为和 a 链接一致
+ * @attr {React.HTMLAttributeAnchorTarget} target - 相当于 a 标签的 target 属性，href 存在时生效
+ * @attr {FloatButtonBadgeProps} badge - 带徽标数字的悬浮按钮（不支持 status 以及相关属性）
+ * @attr {boolean} disabled - 按钮是否禁用
+ * @attr {ButtonHTMLType} htmlType - 设置 button 原生的 type 值，可选值为 submit / reset / button，默认 button
+ * @event {React.MouseEvent} onClick - 点击按钮时的回调
+ */
 export interface FloatButtonProps extends React.DOMAttributes<FloatButtonElement> {
   // Style
   prefixCls?: string;

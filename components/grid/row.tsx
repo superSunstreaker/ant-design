@@ -31,6 +31,16 @@ type ResponsiveAligns = ResponsiveLike<(typeof _RowAligns)[number]>;
 
 type ResponsiveJustify = ResponsiveLike<(typeof _RowJustify)[number]>;
 
+/**
+ * @summary Row 栅格行 - 24 栅格系统中的行容器，用于在水平方向建立一组列
+ * @attr {Gutter | [Gutter, Gutter]} gutter - 栅格间隔，可写成数字、字符串或响应式对象，也可用数组形式同时设置 [水平间距, 垂直间距]，默认 0
+ * @attr {(typeof _RowAligns)[number] | ResponsiveAligns} align - 垂直对齐方式，可选值为 top / middle / bottom / stretch，默认 top
+ * @attr {(typeof _RowJustify)[number] | ResponsiveJustify} justify - 水平排列方式，可选值为 start / end / center / space-around / space-between / space-evenly，默认 start
+ * @attr {string} prefixCls - 设置样式的 className 前缀
+ * @attr {boolean} wrap - 是否自动换行，默认 true
+ * @attr {React.HTMLAttributes<HTMLDivElement>} className - 自定义容器类名
+ * @attr {React.CSSProperties} style - 自定义容器样式
+ */
 export interface RowProps extends React.HTMLAttributes<HTMLDivElement> {
   gutter?: Gutter | [Gutter, Gutter];
   align?: (typeof _RowAligns)[number] | ResponsiveAligns;
